@@ -7,7 +7,6 @@
 **For Players**
 * [📖 Player's Handbook](Players-Handbook)
 * [💰 The Land Economy](Land-Economy)
-* [✨ Cosmetics & Visuals](Cosmetics)
 
 **For Admins**
 * [⚙️ Configuration](Configuration)
