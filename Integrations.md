@@ -1,9 +1,3 @@
----
-
-### 🗺️ Page 7: Integrations & Compatibility (`Integrations.md`)
-*The "Green Light / Red Light" list.*
-
-```markdown
 # 🗺️ Integrations & Compatibility
 
 AegisGuard is designed to play nicely with the modern Minecraft ecosystem, but like any powerful shield, it cannot be wielded alongside another shield.
