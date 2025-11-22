@@ -36,5 +36,6 @@
 - aegis.market
 - aegis.auction
 
+Group: admin
 - aegis.admin
 - aegis.bypass
