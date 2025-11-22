@@ -35,3 +35,6 @@
 - aegis.menu
 - aegis.market
 - aegis.auction
+
+- aegis.admin
+- aegis.bypass
