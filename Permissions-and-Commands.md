@@ -1,41 +1,108 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🔐 Permissions &amp; Commands</h1><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p data-path-to-node="3" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">This page lists every command available in <b style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">AegisGuard v1.0.2+</b>.</p><hr data-path-to-node="4" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="5" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🏠 Player Essentials</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p data-path-to-node="6" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><i style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Basic commands for managing your claim.</i></p>
-Command | Permission | Description
--- | -- | --
-/ag wand | aegis.wand | Receive the Aegis Scepter (Claim Tool).
-/ag claim | aegis.claim | Claim the selected area.
-/ag unclaim | aegis.unclaim | Delete the claim you are standing in.
-/ag menu | aegis.menu | Open the main GUI (Codex, Flags, Roles).
-/ag resize <dir> <amt> | aegis.resize | Expand/Shrink claim (e.g. /ag resize north 5).
-/ag setspawn | aegis.setspawn | Set the teleport landing point.
-/ag home | aegis.home | Teleport to your plot's spawn.
-/ag visit | aegis.visit | [NEW] Open the Travel System GUI to warp to friends.
-/ag welcome <msg> | aegis.welcome | Set entry message (Leave empty to clear).
-/ag farewell <msg> | aegis.farewell | Set exit message (Leave empty to clear).
+[CENTER][SIZE=6][B][COLOR=#00d2ff]🔐 Permissions & Commands[/COLOR][/B][/SIZE]
+[I]Complete registry for AegisGuard v1.0.2+[/I][/CENTER]
 
-<hr data-path-to-node="20" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="21" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">✅ Recommended LuckPerms Setup</h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p data-path-to-node="22" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Group: <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">default</code> (Players)</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p data-path-to-node="23" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Give these permissions to your players so they can claim, resize, manage plots, and use the travel system.</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c2179167942="" class="ng-tns-c2179167942-509 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c2179167942="" class="code-block ng-tns-c2179167942-509 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_cfccd05f22f9a8aa&quot;,&quot;c_6858bfe89a11f404&quot;,null,&quot;rc_54ade67db2e71053&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiu-KiHu4uRAxUAAAAAHQAAAAAQ3Qc"><div _ngcontent-ng-c2179167942="" class="code-block-decoration header-formatted gds-title-s ng-tns-c2179167942-509 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c2179167942="" class="ng-tns-c2179167942-509" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">YAML</span><div _ngcontent-ng-c2179167942="" class="buttons ng-tns-c2179167942-509 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c2179167942="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c2179167942-509 mat-unthemed _mat-animation-noopable ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_cfccd05f22f9a8aa&quot;,&quot;c_6858bfe89a11f404&quot;,null,&quot;rc_54ade67db2e71053&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c2179167942="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c2179167942="" class="formatted-code-block-internal-container ng-tns-c2179167942-509" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c2179167942="" class="animated-opacity ng-tns-c2179167942-509" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c2179167942="" class="ng-tns-c2179167942-509" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c2179167942="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c2179167942-509" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.use</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.wand</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.claim</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.unclaim</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.menu</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.resize</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.home</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.setspawn</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.visit</span>      <span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Travel System</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.welcome</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.farewell</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.kick</span>       <span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Moderation</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.ban</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.unban</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.market</span>     <span class="hljs-comment" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># Economy</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.sell</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.unsell</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.auction</span>
-</code></pre><!----></div></div></div><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-path-to-node="25" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Group: <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">admin</code> (Staff)</h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></p><p data-path-to-node="26" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Staff should inherit <code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">default</code> and add:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><code-block _nghost-ng-c2179167942="" class="ng-tns-c2179167942-510 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c2179167942="" class="code-block ng-tns-c2179167942-510 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_cfccd05f22f9a8aa&quot;,&quot;c_6858bfe89a11f404&quot;,null,&quot;rc_54ade67db2e71053&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiu-KiHu4uRAxUAAAAAHQAAAAAQ3gc"><div _ngcontent-ng-c2179167942="" class="code-block-decoration header-formatted gds-title-s ng-tns-c2179167942-510 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c2179167942="" class="ng-tns-c2179167942-510" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">YAML</span><div _ngcontent-ng-c2179167942="" class="buttons ng-tns-c2179167942-510 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><button _ngcontent-ng-c2179167942="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c2179167942-510 mat-unthemed _mat-animation-noopable ng-star-inserted" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_cfccd05f22f9a8aa&quot;,&quot;c_6858bfe89a11f404&quot;,null,&quot;rc_54ade67db2e71053&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c2179167942="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-ripple mat-mdc-button-ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c2179167942="" class="formatted-code-block-internal-container ng-tns-c2179167942-510" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c2179167942="" class="animated-opacity ng-tns-c2179167942-510" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c2179167942="" class="ng-tns-c2179167942-510" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c2179167942="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c2179167942-510" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.admin</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.bypass</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.setwarp</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.delwarp</span>
-<span class="hljs-bullet" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">-</span> <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">aegis.consume</span></code></pre></div></div></div></code-block></response-element></body></html><!--EndFragment-->
-</body>
-</html>
+________________________________________________________
+
+[SIZE=5][B][COLOR=#2ecc71]🏠 Player Essentials[/COLOR][/B][/SIZE]
+[I]Basic commands for managing your claim.[/I]
+
+[CODE]
+/ag wand          - Receive the Aegis Scepter (Claim Tool).
+/ag claim         - Claim the selected area.
+/ag unclaim       - Delete the claim you are standing in.
+/ag menu          - Open the main GUI (Codex, Flags, Roles).
+/ag resize <d> <#> - Expand/Shrink claim (e.g. /ag resize north 5).
+/ag setspawn      - Set the teleport landing point.
+/ag home          - Teleport to your plot's spawn.
+/ag visit         - [NEW] Open the Travel System GUI.
+/ag welcome <msg> - Set entry message.
+/ag farewell <msg>- Set exit message.
+[/CODE]
+
+[B]Permissions:[/B]
+[INDENT]aegis.use, aegis.wand, aegis.claim, aegis.unclaim, aegis.menu, aegis.resize, aegis.setspawn, aegis.home, aegis.visit, aegis.welcome, aegis.farewell[/INDENT]
+
+________________________________________________________
+
+[SIZE=5][B][COLOR=#e74c3c]🛡️ Plot Moderation[/COLOR][/B][/SIZE]
+[I]Tools for owners to police their own land.[/I]
+
+[CODE]
+/ag kick <player>  - Teleport a player out of your plot to Spawn.
+/ag ban <player>   - Permanently block a player from entering.
+/ag unban <player> - Allow a banned player to enter again.
+[/CODE]
+
+[B]Permissions:[/B]
+[INDENT]aegis.kick, aegis.ban, aegis.unban[/INDENT]
+
+________________________________________________________
+
+[SIZE=5][B][COLOR=#f1c40f]💰 Economy & Marketplace[/COLOR][/B][/SIZE]
+[I]Buy, sell, and trade land.[/I]
+
+[CODE]
+/ag sell <price> - List your current plot on the Marketplace.
+/ag unsell       - Remove your plot from the Marketplace.
+/ag market       - Open the Global Marketplace GUI.
+/ag auction      - Open the Auction House for expired plots.
+[/CODE]
+
+[B]Permissions:[/B]
+[INDENT]aegis.sell, aegis.unsell, aegis.market, aegis.auction[/INDENT]
+
+________________________________________________________
+
+[SIZE=5][B][COLOR=#9b59b6]⚖️ Admin & Utility[/COLOR][/B][/SIZE]
+[I]High-level control for Operators.[/I]
+
+[CODE]
+/ag consume        - Manually destroy the Scepter in your hand.
+/ag setwarp <name> - [NEW] Set a plot as a Server Warp.
+/ag delwarp <name> - [NEW] Remove a Server Warp.
+/agadmin menu      - Open the Staff Control Panel.
+/agadmin reload    - Reload config.yml and messages.yml.
+/agadmin bypass    - Toggle Admin Mode (Break/Build in any claim).
+[/CODE]
+
+[B]Permissions:[/B]
+[INDENT]aegis.consume, aegis.setwarp, aegis.delwarp, aegis.admin, aegis.bypass[/INDENT]
+
+________________________________________________________
+
+[SIZE=5][B][COLOR=#3498db]✅ Recommended LuckPerms Setup[/COLOR][/B][/SIZE]
+
+[B]Group: [COLOR=#2ecc71]default[/COLOR] (Players)[/B]
+[CODE]
+- aegis.use
+- aegis.wand
+- aegis.claim
+- aegis.unclaim
+- aegis.menu
+- aegis.resize
+- aegis.home
+- aegis.setspawn
+- aegis.visit
+- aegis.welcome
+- aegis.farewell
+- aegis.kick
+- aegis.ban
+- aegis.unban
+- aegis.market
+- aegis.sell
+- aegis.unsell
+- aegis.auction
+[/CODE]
+
+[B]Group: [COLOR=#e74c3c]admin[/COLOR] (Staff)[/B]
+[CODE]
+- aegis.admin
+- aegis.bypass
+- aegis.setwarp
+- aegis.delwarp
+- aegis.consume
+[/CODE]
+
+[CENTER]________________________________________________________
+
+[SIZE=2][I]Forged by Aegis Divine.[/I][/SIZE][/CENTER]
