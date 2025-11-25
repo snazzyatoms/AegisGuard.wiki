@@ -1,6 +1,6 @@
 # 🔐 Permissions & Commands
 
-This page lists every command available in **AegisGuard v1.0.2+**.
+This page lists every command available in **AegisGuard v1.0.3+**.
 
 ---
 
