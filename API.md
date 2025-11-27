@@ -1,7 +1,3 @@
-# 💻 Developer API
-
-AegisGuard exposes a robust API that allows developers to integrate land protection, plots, and zones directly into their own plugins.
-
 ---
 
 ## 🔧 Dependency Setup
