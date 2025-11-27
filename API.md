@@ -123,6 +123,7 @@ PlotLeaveEvent
 PlotLevelUpEvent
 ```
 ---
+
 ### 📌 Tips for Developers
 
 AegisGuard is the source of truth for all land/permission checks.
