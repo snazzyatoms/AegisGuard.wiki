@@ -82,7 +82,7 @@ Location corner2 = new Location(world, 120, 64, 120);
 api.store().createPlot(ownerUUID, corner1, corner2);
 ```
 4️⃣ Modify Plot Flags
-```
+```java
 Plot plot = api.store().getPlotAt(loc);
 
 if (plot != null) {
@@ -97,7 +97,7 @@ if (plot != null) {
 }
 ```
 5️⃣ Work with Zones (Sub-Claims) – v1.1.0+
-```
+```java
 // Check if a specific block location is inside a rented sub-zone
 Zone zone = plot.getZoneAt(block.getLocation());
 
