@@ -41,7 +41,7 @@ AegisGuard api = AegisGuard.plugin;
 ### 🛠️ Common Examples
 ```
 1️⃣ Check if a Location is inside a Plot
-
+```
 Location loc = player.getLocation();
 Plot plot = api.store().getPlotAt(loc);
 
@@ -63,7 +63,6 @@ if (plot != null) {
         // Denied
     }
 }
-```
 ```
 3️⃣ Create a Plot Programmatically
 
