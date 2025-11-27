@@ -48,30 +48,22 @@ Plot plot = api.store().getPlotAt(loc);
 if (plot != null) {
     player.sendMessage("You are standing in " + plot.getOwnerName() + "'s plot!");
 }
-
+```
 2️⃣ Check Player Permissions in a Plot
-
-AegisGuard handles hierarchical roles (Owner → Member → Guest):
-
-import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
-import com.aegisguard.AegisGuard;
-import com.aegisguard.model.Plot;
-
-Player player = ...;
-Block block = ...;
-AegisGuard api = AegisGuard.plugin;
+Check if a player has rights to build, interact, or open containers in a specific location.
 
 Plot plot = api.store().getPlotAt(block.getLocation());
 
 if (plot != null) {
+    // Check if player has BUILD permission in this plot
+    // The plugin handles role checks (Owner, Member, Guest) automatically.
     if (plot.hasPermission(player.getUniqueId(), "BUILD", api)) {
         // Allowed
     } else {
-        player.sendMessage("You cannot build here.");
+        // Denied
     }
 }
-
+```
 3️⃣ Create a Plot Programmatically
 
 import java.util.UUID;
@@ -90,7 +82,7 @@ Location corner2 = new Location(world, 120, 64, 120);
 
 // Create and save the plot
 api.store().createPlot(ownerUUID, corner1, corner2);
-
+```
 4️⃣ Modify Plot Flags
 
 ⚠️ Call setDirty(true) after modifying flags so the storage layer persists the update.
@@ -109,7 +101,7 @@ if (plot != null) {
     plot.setFlag("fly", true);
     api.store().setDirty(true);
 }
-
+```
 5️⃣ Work with Zones (Sub-Claims) – v1.1.0+
 
 import org.bukkit.block.Block;
