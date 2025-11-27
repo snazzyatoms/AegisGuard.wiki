@@ -39,15 +39,21 @@ AegisGuard api = AegisGuard.plugin;
 ```
 
 ### 🛠️ Common Examples
-```
-1️⃣ Check if a Location is inside a Plot
-```
+
+---
+
+### 1️⃣ Check if a Location is inside a Plot
+
+```java
 Location loc = player.getLocation();
 Plot plot = api.store().getPlotAt(loc);
 
 if (plot != null) {
     player.sendMessage("You are standing in " + plot.getOwnerName() + "'s plot!");
+} else {
+    player.sendMessage("This land is wild/unclaimed.");
 }
+
 ```
 2️⃣ Check Player Permissions in a Plot
 Check if a player has rights to build, interact, or open containers in a specific location.
