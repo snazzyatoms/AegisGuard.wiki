@@ -26,3 +26,15 @@ Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loade
 compileOnly("com.aegisguard:AegisGuard:1.1.0")
 
 ```
+
+🚀 Accessing the API
+
+AegisGuard follows a Singleton pattern. You can access the main instance via the static field.
+
+import com.aegisguard.AegisGuard;
+
+AegisGuard api = AegisGuard.plugin;
+
+```
+
+
