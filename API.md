@@ -72,68 +72,41 @@ if (plot != null) {
 
 ```
 3️⃣ Create a Plot Programmatically
-
-import java.util.UUID;
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.entity.Player;
-import com.aegisguard.AegisGuard;
-
-Player player = ...;
-World world = player.getWorld();
-AegisGuard api = AegisGuard.plugin;
-
+```
 UUID ownerUUID = player.getUniqueId();
 Location corner1 = new Location(world, 100, 64, 100);
 Location corner2 = new Location(world, 120, 64, 120);
 
-// Create and save the plot
+// Create the plot (automatically saves to DB/YML and handles indexing)
 api.store().createPlot(ownerUUID, corner1, corner2);
 ```
 4️⃣ Modify Plot Flags
-
-⚠️ Call setDirty(true) after modifying flags so the storage layer persists the update.
-
-import org.bukkit.Location;
-import com.aegisguard.AegisGuard;
-import com.aegisguard.model.Plot;
-
-Location loc = ...;
-AegisGuard api = AegisGuard.plugin;
-
+```
 Plot plot = api.store().getPlotAt(loc);
 
 if (plot != null) {
+    // Turn off PvP
     plot.setFlag("pvp", false);
+    
+    // Turn on Flight (New in v1.0.2)
     plot.setFlag("fly", true);
+    
+    // Save changes to disk/database
     api.store().setDirty(true);
 }
 ```
 5️⃣ Work with Zones (Sub-Claims) – v1.1.0+
+```
+// Check if a specific block location is inside a rented sub-zone
+Zone zone = plot.getZoneAt(block.getLocation());
 
-import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
-import org.bukkit.Bukkit;
-import com.aegisguard.model.Plot;
-import com.aegisguard.model.Zone;
-
-Player player = ...;
-Block block = ...;
-Plot plot = api.store().getPlotAt(block.getLocation());
-
-if (plot != null) {
-    Zone zone = plot.getZoneAt(block.getLocation());
-
-    if (zone != null) {
-        if (zone.isRented()) {
-            String renterName = Bukkit.getOfflinePlayer(zone.getRenter()).getName();
-            player.sendMessage("This area is rented by: " + renterName);
-        } else {
-            player.sendMessage("This area is for rent! Price: $" + zone.getRentPrice());
-        }
+if (zone != null) {
+    if (zone.isRented()) {
+        player.sendMessage("This area is rented by: " + Bukkit.getOfflinePlayer(zone.getRenter()).getName());
+    } else {
+        player.sendMessage("This area is for rent! Price: $" + zone.getRentPrice());
     }
 }
-
 ```
 ### 📌 Tips for Developers
 
