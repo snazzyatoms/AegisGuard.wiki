@@ -20,3 +20,19 @@ Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loade
     <version>1.1.0</version>
     <scope>provided</scope>
 </dependency>
+
+
+
+***
+
+***
+
+***
+🟩 Gradle (Kotlin DSL)
+repositories {
+    mavenLocal() // Or your specific repo URL
+}
+
+dependencies {
+    compileOnly("com.aegisguard:AegisGuard:1.1.0")
+}
