@@ -12,7 +12,7 @@
 * [⚙️ Configuration](Configuration)
 * [🔐 Permissions & Commands](Permissions-and-Commands)
 * [🗺️ Integrations](Integrations)
-* [💻 Developer API]
+
 **Support**
 * [❓ FAQ](FAQ)
 * [🐛 Report a Bug](https://github.com/snazzyatoms/AegisGuard/issues)
