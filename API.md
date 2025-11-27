@@ -57,7 +57,8 @@ if (plot != null) {
 ```
 2️⃣ Check Player Permissions in a Plot
 Check if a player has rights to build, interact, or open containers in a specific location.
-```
+
+```java
 Plot plot = api.store().getPlotAt(block.getLocation());
 
 if (plot != null) {
