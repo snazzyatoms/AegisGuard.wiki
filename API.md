@@ -132,5 +132,5 @@ Use plot.hasPermission() rather than recreating logic.
 Explore the API with:
 ```
 AegisGuard api = AegisGuard.plugin;
-```
+
 
