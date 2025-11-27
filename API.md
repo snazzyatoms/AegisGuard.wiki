@@ -29,4 +29,5 @@ repositories {
 dependencies {
     compileOnly("com.aegisguard:AegisGuard:1.1.0")
 }
+
 ```
