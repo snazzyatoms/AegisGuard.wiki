@@ -1,5 +1,3 @@
----
-
 ## 🔧 Dependency Setup
 
 Add **AegisGuard** to your project.  
