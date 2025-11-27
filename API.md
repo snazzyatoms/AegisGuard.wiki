@@ -37,4 +37,15 @@ AegisGuard api = AegisGuard.plugin;
 
 ```
 
+🛠️ Common Examples
+1. Check if a Location is inside a Plot
+
+Location loc = player.getLocation();
+Plot plot = api.store().getPlotAt(loc);
+
+if (plot != null) {
+    player.sendMessage("You are standing in " + plot.getOwnerName() + "'s plot!");
+}
+
+```
 
