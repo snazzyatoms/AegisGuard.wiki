@@ -22,5 +22,7 @@ Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loade
 </dependency>
 ```
 🟩 Gradle (Kotlin DSL)
+
 compileOnly("com.aegisguard:AegisGuard:1.1.0")
+
 ```
