@@ -121,8 +121,8 @@ PlotEnterEvent
 PlotLeaveEvent
 
 PlotLevelUpEvent
-```
-```
+
+---
 
 ### 📌 Tips for Developers
 
@@ -134,4 +134,3 @@ Explore the API with:
 
 AegisGuard api = AegisGuard.plugin;
 
-```
