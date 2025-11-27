@@ -12,6 +12,7 @@
 * [⚙️ Configuration](Configuration)
 * [🔐 Permissions & Commands](Permissions-and-Commands)
 * [🗺️ Integrations](Integrations)
+* [💻 Developer API](API)
 
 **Support**
 * [❓ FAQ](FAQ)
