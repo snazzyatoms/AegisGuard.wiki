@@ -21,8 +21,10 @@ Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loade
     <scope>provided</scope>
 </dependency>
 
+--------
 
-```//🟩 Gradle (Kotlin DSL)
+🟩 Gradle (Kotlin DSL)
+
 repositories {
     mavenLocal() // Or your specific repo URL
 }
@@ -30,5 +32,3 @@ repositories {
 dependencies {
     compileOnly("com.aegisguard:AegisGuard:1.1.0")
 }
-
-
