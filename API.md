@@ -22,13 +22,13 @@ Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loade
 </dependency>
 ```
 
-```🟩 Gradle (Kotlin DSL)
-
+###🟩 Gradle (Kotlin DSL)
+```
 compileOnly("com.aegisguard:AegisGuard:1.1.0")
 
 ```
 
-🚀 Accessing the API
+###🚀 Accessing the API
 
 AegisGuard follows a Singleton pattern. You can access the main instance via the static field.
 
