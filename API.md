@@ -122,7 +122,7 @@ PlotLeaveEvent
 
 PlotLevelUpEvent
 ```
----
+```
 
 ### 📌 Tips for Developers
 
@@ -131,7 +131,7 @@ AegisGuard is the source of truth for all land/permission checks.
 Use plot.hasPermission() rather than recreating logic.
 
 Explore the API with:
-```
+
 AegisGuard api = AegisGuard.plugin;
 
-
+```
