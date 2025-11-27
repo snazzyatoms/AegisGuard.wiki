@@ -109,6 +109,7 @@ if (zone != null) {
     }
 }
 ```
+---
 ⚠️ Events (Coming in v1.1.1)
 We are currently working on a full Event API. The following events will be available soon:
 
