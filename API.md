@@ -17,6 +17,8 @@ Add **AegisGuard** to your project. Use `provided` (Maven) or `compileOnly` (Gra
     <scope>provided</scope>
 </dependency>
 
+***
+
 repositories {
     mavenLocal() // Or your specific repo URL
 }
@@ -124,3 +126,6 @@ Source of Truth: Always treat AegisGuard as the authority for land/plot permissi
 Don't reinvent the wheel: Prefer using the API for checks instead of re-implementing your own region logic.
 
 Exploration: When in doubt, start with AegisGuard api = AegisGuard.plugin; and explore api.store() in your IDE to find helper methods.
+***
+
+***
