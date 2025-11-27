@@ -21,7 +21,8 @@ Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loade
     <scope>provided</scope>
 </dependency>
 ```
-🟩 Gradle (Kotlin DSL)
+
+```🟩 Gradle (Kotlin DSL)
 
 compileOnly("com.aegisguard:AegisGuard:1.1.0")
 
@@ -37,7 +38,7 @@ AegisGuard api = AegisGuard.plugin;
 
 ```
 
-🛠️ Common Examples
+```🛠️ Common Examples
 1. Check if a Location is inside a Plot
 
 Location loc = player.getLocation();
