@@ -73,7 +73,7 @@ if (plot != null) {
 
 ```
 3️⃣ Create a Plot Programmatically
-```
+```java
 UUID ownerUUID = player.getUniqueId();
 Location corner1 = new Location(world, 100, 64, 100);
 Location corner2 = new Location(world, 120, 64, 120);
