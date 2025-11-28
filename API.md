@@ -1,36 +1,45 @@
 ## 🔧 Dependency Setup
 
-Add **AegisGuard** to your project.  
-Use `provided` (Maven) or `compileOnly` (Gradle), as the plugin is already loaded by the server.
+## 🛠 (Maven/Gradle)
 
----
+To build against AegisGuard, you must add the **JitPack** repository first.
 
-### 🟦 Maven (pom.xml)
-
+### Maven
 ```xml
-<dependency>
-    <groupId>com.aegisguard</groupId>
-    <artifactId>AegisGuard</artifactId>
-    <version>1.1.0</version>
-    <scope>provided</scope>
-</dependency>
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>[https://jitpack.io](https://jitpack.io)</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.snazzyatoms</groupId>
+        <artifactId>AegisGuard</artifactId>
+        <version>v1.1.1</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
+
 ```
 
 ### 🟩 Gradle (Kotlin DSL)
 ```
-compileOnly("com.aegisguard:AegisGuard:1.1.0")
+repositories {
+    mavenCentral()
+    maven("[https://jitpack.io](https://jitpack.io)")
+}
+
+dependencies {
+    compileOnly("com.github.snazzyatoms:AegisGuard:v1.1.1")
+}
+
 
 ```
 
-### 🚀 Accessing the API
-```
-AegisGuard follows a Singleton pattern. You can access the main instance via the static field.
+---
 
-import com.aegisguard.AegisGuard;
-
-AegisGuard api = AegisGuard.plugin;
-
-```
 
 ### 🛠️ Common Examples
 
