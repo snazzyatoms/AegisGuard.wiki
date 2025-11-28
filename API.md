@@ -110,9 +110,6 @@ Developers can listen to these custom events to extend AegisGuard's functionalit
 
 Package: com.aegisguard.api.events
 
-```
-
-
 ```  
 1️⃣ PlotClaimEvent
 
