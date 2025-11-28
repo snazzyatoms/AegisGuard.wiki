@@ -111,8 +111,8 @@ Developers can listen to these custom events to extend AegisGuard's functionalit
 Package: com.aegisguard.api.events
 
 ```
-1. PlotClaimEvent
-
+  ##1️⃣. PlotClaimEvent
+```
 Fired when a player attempts to claim a new plot using the Scepter or command.
 
 Cancellable: ✅ Yes
