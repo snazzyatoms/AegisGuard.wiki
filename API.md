@@ -128,7 +128,7 @@ getPlot(): The Plot object being created (contains bounds, world, etc.).
 
 
 ```
-2. PlotDeleteEvent
+2️⃣ PlotDeleteEvent
 
 Fired when a plot is unclaimed by a player or removed by an admin.
 
@@ -144,7 +144,7 @@ Note: This event fires before the data is removed from the database.
 ```
 
 ```
-3. PlotEnterEvent
+3️⃣ PlotEnterEvent
 
 Fired when a player crosses the border into a plot.
 
@@ -162,7 +162,7 @@ getPlot(): The Plot they are entering.
 ```
 
 ```
-4. PlotLeaveEvent
+4️⃣ PlotLeaveEvent
 
 Fired when a player crosses the border out of a plot.
 
@@ -178,7 +178,7 @@ getPlot(): The Plot they just left.
 ```
 
 ```
-5. PlotLevelUpEvent
+5️⃣ PlotLevelUpEvent
 
 Fired when a player successfully upgrades their plot level via the /ag level menu.
 
