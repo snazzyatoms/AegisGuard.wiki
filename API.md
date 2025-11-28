@@ -113,7 +113,8 @@ Package: com.aegisguard.api.events
 ```
 
 
-```  1️⃣. PlotClaimEvent
+```  
+1️⃣ PlotClaimEvent
 
 Fired when a player attempts to claim a new plot using the Scepter or command.
 
