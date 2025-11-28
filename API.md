@@ -109,7 +109,6 @@ if (zone != null) {
 Developers can listen to these custom events to extend AegisGuard's functionality, cancel actions, or trigger custom rewards.
 
 Package: com.aegisguard.api.events
-```
 
 ```
 1. PlotClaimEvent
@@ -126,7 +125,6 @@ getPlayer(): The player attempting the claim.
 
 getPlot(): The Plot object being created (contains bounds, world, etc.).
 ```
-```
 2. PlotDeleteEvent
 
 Fired when a plot is unclaimed by a player or removed by an admin.
@@ -140,7 +138,6 @@ Methods:
 getPlot(): The Plot object being deleted.
 
 Note: This event fires before the data is removed from the database.
-```
 ```
 3. PlotEnterEvent
 
@@ -158,7 +155,6 @@ getPlayer(): The player entering the plot.
 
 getPlot(): The Plot they are entering.
 ```
-```
 4. PlotLeaveEvent
 
 Fired when a player crosses the border out of a plot.
@@ -172,7 +168,6 @@ Methods:
 getPlayer(): The player leaving the plot.
 
 getPlot(): The Plot they just left.
-```
 ```
 5. PlotLevelUpEvent
 
@@ -189,7 +184,7 @@ getPlayer(): The player performing the upgrade.
 getPlot(): The plot being upgraded.
 
 getNewLevel(): The integer level the plot has just reached (e.g., 5).
-```
+
 ---
 📝 Example Listener
 
