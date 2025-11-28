@@ -104,18 +104,122 @@ if (zone != null) {
 }
 ```
 ---
-⚠️ Events (Coming in v1.1.1)
-We are currently working on a full Event API. The following events will be available soon:
+🔌 AegisGuard Event API
+---
+Developers can listen to these custom events to extend AegisGuard's functionality, cancel actions, or trigger custom rewards.
 
-PlotClaimEvent
+Package: com.aegisguard.api.events
+```
 
-PlotDeleteEvent
+```
+1. PlotClaimEvent
 
-PlotEnterEvent
+Fired when a player attempts to claim a new plot using the Scepter or command.
 
-PlotLeaveEvent
+Cancellable: ✅ Yes
 
-PlotLevelUpEvent
+Use Case: Prevent claiming in specific biomes, charge custom currencies, or enforce stricter limits.
+
+Methods:
+
+getPlayer(): The player attempting the claim.
+
+getPlot(): The Plot object being created (contains bounds, world, etc.).
+```
+```
+2. PlotDeleteEvent
+
+Fired when a plot is unclaimed by a player or removed by an admin.
+
+Cancellable: ❌ No (Monitor only)
+
+Use Case: Log data, refund items, or clean up custom holograms associated with the plot.
+
+Methods:
+
+getPlot(): The Plot object being deleted.
+
+Note: This event fires before the data is removed from the database.
+```
+```
+3. PlotEnterEvent
+
+Fired when a player crosses the border into a plot.
+
+Cancellable: ✅ Yes
+
+Use Case: Implement "Entry Fees," restricting access to specific ranks, or playing custom sounds.
+
+Behavior: If cancelled, the player is bounced back to their previous location.
+
+Methods:
+
+getPlayer(): The player entering the plot.
+
+getPlot(): The Plot they are entering.
+```
+```
+4. PlotLeaveEvent
+
+Fired when a player crosses the border out of a plot.
+
+Cancellable: ❌ No
+
+Use Case: Remove buffs, send "Goodbye" titles, or clear custom scoreboards.
+
+Methods:
+
+getPlayer(): The player leaving the plot.
+
+getPlot(): The Plot they just left.
+```
+```
+5. PlotLevelUpEvent
+
+Fired when a player successfully upgrades their plot level via the /ag level menu.
+
+Cancellable: ❌ No
+
+Use Case: Broadcast a global message, give rare items as a reward, or unlock third-party plugin features.
+
+Methods:
+
+getPlayer(): The player performing the upgrade.
+
+getPlot(): The plot being upgraded.
+
+getNewLevel(): The integer level the plot has just reached (e.g., 5).
+```
+---
+📝 Example Listener
+
+Here is how to listen to these events in your own plugin:
+---
+```java
+import com.aegisguard.api.events.PlotEnterEvent;
+import com.aegisguard.api.events.PlotLevelUpEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+public class MyAegisListener implements Listener {
+
+    @EventHandler
+    public void onPlotEnter(PlotEnterEvent event) {
+        // Example: Restrict entry to players with a permission
+        if (!event.getPlayer().hasPermission("my.custom.entry")) {
+            event.setCancelled(true);
+            event.getPlayer().sendMessage("You need a pass to enter!");
+        }
+    }
+
+    @EventHandler
+    public void onLevelUp(PlotLevelUpEvent event) {
+        // Example: Broadcast huge achievement
+        if (event.getNewLevel() == 50) {
+            Bukkit.broadcastMessage("⭐ " + event.getPlayer().getName() + " just reached MAX LEVEL on their plot!");
+        }
+    }
+}
 
 ---
 
