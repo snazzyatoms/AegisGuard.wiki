@@ -193,6 +193,7 @@ getPlayer(): The player performing the upgrade.
 getPlot(): The plot being upgraded.
 
 getNewLevel(): The integer level the plot has just reached (e.g., 5).
+```
 
 ---
 📝 Example Listener
