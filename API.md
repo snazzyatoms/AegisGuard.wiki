@@ -17,7 +17,7 @@ To build against AegisGuard, you must add the **JitPack** repository first.
     <dependency>
         <groupId>com.github.snazzyatoms</groupId>
         <artifactId>AegisGuard</artifactId>
-        <version>v1.2.0</version>
+        <version>1.2.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.snazzyatoms:AegisGuard:v1.2.0")
+    compileOnly("com.github.snazzyatoms:AegisGuard:1.2.0")
 }
 
 
