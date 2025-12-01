@@ -77,8 +77,8 @@ High-level commands for staff and operators.
 h2. ✅ Recommended LuckPerms Setup
 Suggested permissions for the *default player group*:
 
-bc..
-aegis.use
+
+|aegis.use|
 aegis.wand
 aegis.claim
 aegis.unclaim
