@@ -77,31 +77,31 @@ High-level commands for staff and operators.
 h2. ✅ Recommended LuckPerms Setup
 Suggested permissions for the *default player group*:
 
-
-|aegis.use|
-aegis.wand
-aegis.claim
-aegis.unclaim
-aegis.menu
-aegis.resize
-aegis.merge
-aegis.sidebar
-aegis.home
-aegis.setspawn
-aegis.visit
-aegis.rename
-aegis.setdesc
-aegis.stuck
-aegis.zone
-aegis.level
-aegis.biome
-aegis.like
-aegis.welcome
-aegis.farewell
-aegis.kick
-aegis.ban
-aegis.unban
-aegis.market
-aegis.sell
-aegis.unsell
-aegis.auction
+|_. Permissions |
+| aegis.use |
+| aegis.wand |
+| aegis.claim |
+| aegis.unclaim |
+| aegis.menu |
+| aegis.resize |
+| aegis.merge |
+| aegis.sidebar |
+| aegis.home |
+| aegis.setspawn |
+| aegis.visit |
+| aegis.rename |
+| aegis.setdesc |
+| aegis.stuck |
+| aegis.zone |
+| aegis.level | 
+| aegis.biome | 
+| aegis.like |
+| aegis.welcome |
+| aegis.farewell |
+| aegis.kick |
+| aegis.ban |
+| aegis.unban |
+| aegis.market |
+| aegis.sell |
+| aegis.unsell |
+| aegis.auction |
