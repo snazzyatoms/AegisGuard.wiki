@@ -37,14 +37,6 @@ dependencies {
 }
 
 
-repositories {
-    mavenCentral()
-    maven("https://jitpack.io")
-}
-
-dependencies {
-    compileOnly("com.github.snazzyatoms:AegisGuard:1.2.1")
-}
 ```
 
 ---
