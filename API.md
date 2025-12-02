@@ -27,13 +27,24 @@ To build against AegisGuard, you must add the **JitPack** repository first.
 ```
 repositories {
     mavenCentral()
+    maven { url 'https://jitpack.io' } 
+}
+
+dependencies {
+    
+    
+    compileOnly 'com.github.snazzyatoms:AegisGuard:1.2.1' 
+}
+
+
+repositories {
+    mavenCentral()
     maven("https://jitpack.io")
 }
 
 dependencies {
     compileOnly("com.github.snazzyatoms:AegisGuard:1.2.1")
 }
-
 ```
 
 ---
