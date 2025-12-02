@@ -9,7 +9,7 @@ To build against AegisGuard, you must add the **JitPack** repository first.
 <repositories>
     <repository>
         <id>jitpack.io</id>
-        <url>[https://jitpack.io](https://jitpack.io)</url>
+        <url>https://jitpack.io</url>
     </repository>
 </repositories>
 
@@ -21,20 +21,18 @@ To build against AegisGuard, you must add the **JitPack** repository first.
         <scope>provided</scope>
     </dependency>
 </dependencies>
-
 ```
 
 ### 🟩 Gradle (Kotlin DSL)
 ```
 repositories {
     mavenCentral()
-    maven("[https://jitpack.io](https://jitpack.io)")
+    maven("https://jitpack.io")
 }
 
 dependencies {
     compileOnly("com.github.snazzyatoms:AegisGuard:1.2.1")
 }
-
 
 ```
 
