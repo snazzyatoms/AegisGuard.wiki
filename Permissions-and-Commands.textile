@@ -1,107 +1,117 @@
-h1. 🔐 Permissions & Commands
+# 🔐 Permissions & Commands
 
-This page lists every command available in *AegisGuard v1.2.0+*, organized by category.
+This page lists every command available in **AegisGuard v1.2.0+**, organized by category.
+
+> **Tiny note:** The legacy sidebar system was removed in **v1.2.3** in favor of an integrated **Claim Status** experience.
 
 ---
 
-h2. 🏠 Player Essentials
+## 🏠 Player Essentials
+
 Basic commands for claiming, traveling, and personal plot management.
 
-|_. Command |_. Permission |_. Description |
-| /ag wand | aegis.wand | Receive the Aegis Scepter (Claim Tool). |
-| /ag claim | aegis.claim | Claim the selected area. |
-| /ag unclaim | aegis.unclaim | Remove the claim you are standing in. |
-| /ag menu | aegis.menu | Open the main GUI (Codex, Flags, Roles). |
-| /ag sidebar | aegis.sidebar | *NEW* – Toggle the info sidebar. |
-| /ag resize <dir> <amt> | aegis.resize | Expand/shrink claim (e.g. /ag resize north 5). |
-| /ag setspawn | aegis.setspawn | Set landing point for /ag home. |
-| /ag home | aegis.home | Teleport to your plot's spawn. |
-| /ag visit | aegis.visit | Open the Travel System GUI. |
-| /ag rename <name> | aegis.rename | Set a custom display name for your plot. |
-| /ag setdesc <txt> | aegis.setdesc | Set your Travel Menu description. |
-| /ag welcome <msg> | aegis.welcome | Set entry message (blank removes). |
-| /ag farewell <msg> | aegis.farewell | Set exit message (blank removes). |
-| /ag stuck | aegis.stuck | Teleport to nearest safe spot outside claims. |
+| Command                  | Permission       | Description                                      |
+| ------------------------ | ---------------- | ------------------------------------------------ |
+| `/ag wand`               | `aegis.wand`     | Receive the Aegis Scepter (Claim Tool).          |
+| `/ag claim`              | `aegis.claim`    | Claim the selected area.                         |
+| `/ag unclaim`            | `aegis.unclaim`  | Remove the claim you are standing in.            |
+| `/ag menu`               | `aegis.menu`     | Open the main GUI (Codex, Flags, Roles).         |
+| `/ag resize <dir> <amt>` | `aegis.resize`   | Expand/shrink claim (e.g. `/ag resize north 5`). |
+| `/ag setspawn`           | `aegis.setspawn` | Set landing point for `/ag home`.                |
+| `/ag home`               | `aegis.home`     | Teleport to your plot's spawn.                   |
+| `/ag visit`              | `aegis.visit`    | Open the Travel System GUI.                      |
+| `/ag rename <name>`      | `aegis.rename`   | Set a custom display name for your plot.         |
+| `/ag setdesc <txt>`      | `aegis.setdesc`  | Set your Travel Menu description.                |
+| `/ag welcome <msg>`      | `aegis.welcome`  | Set entry message (blank removes).               |
+| `/ag farewell <msg>`     | `aegis.farewell` | Set exit message (blank removes).                |
+| `/ag stuck`              | `aegis.stuck`    | Teleport to nearest safe spot outside claims.    |
 
 ---
 
-h2. 🏙️ Empire Building
+## 🏙️ Empire Building
+
 Commands that expand or enhance your land and community.
 
-|_. Command |_. Permission |_. Description |
-| /ag merge <N/S/E/W> | aegis.merge | Merge your plot with an adjacent one you own. |
-| /ag zone | aegis.zone | Open the Sub-Claim Manager. |
-| /ag level | aegis.level | Open Plot Ascension Menu (buffs, flight, perks). |
-| /ag like | aegis.like | Give a Like/Reputation to the current plot. |
-| (GUI Only) | aegis.biome | Access the Biome Changer. |
+| Command               | Permission    | Description                                      |
+| --------------------- | ------------- | ------------------------------------------------ |
+| `/ag merge <N/S/E/W>` | `aegis.merge` | Merge your plot with an adjacent one you own.    |
+| `/ag zone`            | `aegis.zone`  | Open the Sub-Claim Manager.                      |
+| `/ag level`           | `aegis.level` | Open Plot Ascension Menu (buffs, flight, perks). |
+| `/ag like`            | `aegis.like`  | Give a Like/Reputation to the current plot.      |
+| *(GUI Only)*          | `aegis.biome` | Access the Biome Changer.                        |
 
 ---
 
-h2. 🛡️ Plot Moderation
+## 🛡️ Plot Moderation
+
 Owner-level tools for managing behavior on your land.
 
-|_. Command |_. Permission |_. Description |
-| /ag kick <player> | aegis.kick | Teleport a player out of your plot. |
-| /ag ban <player> | aegis.ban | Prevent player from entering your land. |
-| /ag unban <player> | aegis.unban | Allow a previously banned player to enter again. |
+| Command              | Permission    | Description                                      |
+| -------------------- | ------------- | ------------------------------------------------ |
+| `/ag kick <player>`  | `aegis.kick`  | Teleport a player out of your plot.              |
+| `/ag ban <player>`   | `aegis.ban`   | Prevent player from entering your land.          |
+| `/ag unban <player>` | `aegis.unban` | Allow a previously banned player to enter again. |
 
 ---
 
-h2. 💰 Economy & Marketplace
+## 💰 Economy & Marketplace
+
 Commands for land-based buying, selling, and trading.
 
-|_. Command |_. Permission |_. Description |
-| /ag sell <price> | aegis.sell | List your plot for sale. |
-| /ag unsell | aegis.unsell | Remove your plot from sale. |
-| /ag market | aegis.market | Open the Global Marketplace. |
-| /ag auction | aegis.auction | Open the Auction House. |
+| Command            | Permission      | Description                  |
+| ------------------ | --------------- | ---------------------------- |
+| `/ag sell <price>` | `aegis.sell`    | List your plot for sale.     |
+| `/ag unsell`       | `aegis.unsell`  | Remove your plot from sale.  |
+| `/ag market`       | `aegis.market`  | Open the Global Marketplace. |
+| `/ag auction`      | `aegis.auction` | Open the Auction House.      |
 
 ---
 
-h2. 👑 Server Administration
+## 👑 Server Administration
+
 High-level commands for staff and operators.
 
-|_. Command |_. Permission |_. Description |
-| /agadmin wand | aegis.admin.wand | Get the Sentinel’s Scepter (Server Zones). |
-| /agadmin convert | aegis.convert | Convert current plot into Server Zone. |
-| /ag setwarp <name> | aegis.setwarp | Mark current plot as a Server Warp. |
-| /ag delwarp <name> | aegis.delwarp | Remove a Server Warp. |
-| /ag consume | aegis.consume | Destroy the Aegis/Scepter item. |
-| /agadmin menu | aegis.admin | Open Staff Control Panel. |
-| /agadmin reload | aegis.admin | Reload config.yml and messages.yml. |
-| /agadmin bypass | aegis.bypass | Toggle Admin Mode (full override). |
-| (Passive) | aegis.admin.manage | *Danger:* Edit Flags/Roles of ANY plot. |
+| Command              | Permission           | Description                                |
+| -------------------- | -------------------- | ------------------------------------------ |
+| `/agadmin wand`      | `aegis.admin.wand`   | Get the Sentinel’s Scepter (Server Zones). |
+| `/agadmin convert`   | `aegis.convert`      | Convert current plot into Server Zone.     |
+| `/ag setwarp <name>` | `aegis.setwarp`      | Mark current plot as a Server Warp.        |
+| `/ag delwarp <name>` | `aegis.delwarp`      | Remove a Server Warp.                      |
+| `/ag consume`        | `aegis.consume`      | Destroy the Aegis/Scepter item.            |
+| `/agadmin menu`      | `aegis.admin`        | Open Staff Control Panel.                  |
+| `/agadmin reload`    | `aegis.admin`        | Reload `config.yml` and `messages.yml`.    |
+| `/agadmin bypass`    | `aegis.bypass`       | Toggle Admin Mode (full override).         |
+| *(Passive)*          | `aegis.admin.manage` | **Danger:** Edit Flags/Roles of ANY plot.  |
 
 ---
 
-h2. ✅ Recommended LuckPerms Setup
-Suggested permissions for the *default player group*:
+## ✅ Recommended LuckPerms Setup
 
-|_. Permission |
-| aegis.use |
-| aegis.wand |
-| aegis.claim |
-| aegis.unclaim |
-| aegis.menu |
-| aegis.resize |
-| aegis.merge |
-| aegis.sidebar |
-| aegis.home |
-| aegis.setspawn |
-| aegis.visit |
-| aegis.rename |
-| aegis.setdesc |
-| aegis.stuck |
-| aegis.zone |
-| aegis.level |
-| aegis.biome |
-| aegis.like |
-| aegis.welcome |
-| aegis.farewell |
-| aegis.kick |
-| aegis.ban |
-| aegis.unban |
-| aegis.market |
-| aegis.sell |
-| aegis.unsell |
-| aegis.auction |
+Suggested permissions for the **default player group**:
+
+* `aegis.use`
+* `aegis.wand`
+* `aegis.claim`
+* `aegis.unclaim`
+* `aegis.menu`
+* `aegis.resize`
+* `aegis.merge`
+* `aegis.home`
+* `aegis.setspawn`
+* `aegis.visit`
+* `aegis.rename`
+* `aegis.setdesc`
+* `aegis.stuck`
+* `aegis.zone`
+* `aegis.level`
+* `aegis.biome`
+* `aegis.like`
+* `aegis.welcome`
+* `aegis.farewell`
+* `aegis.kick`
+* `aegis.ban`
+* `aegis.unban`
+* `aegis.market`
+* `aegis.sell`
+* `aegis.unsell`
+* `aegis.auction`
