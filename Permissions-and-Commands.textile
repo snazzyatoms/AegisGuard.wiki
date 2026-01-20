@@ -158,13 +158,16 @@ High-level commands for staff and operators.
 Recommended for administrative ranks or trusted staff members.
 
 Permission,Description
-* aegis.notify.bypass,Receive entry/exit notifications even if globally disabled.
-* aegis.claimblocks.exchange.bypass,"Bypass exchange cooldowns, hourly limits, and daily caps."
-* aegis.claimblocks.selllock.bypass,Bypass the ClaimBlocks sell-lock hold timer.
-* aegis.admin.bypass-limits,Ignore maximum plot size and plot count limits.
+| Permission                          | Description                                                 |
+| ----------------------------------- | ----------------------------------------------------------- |
+| `aegis.notify.bypass`               | Receive entry/exit notifications even if globally disabled. |
+| `aegis.claimblocks.exchange.bypass` | Bypass exchange cooldowns, hourly limits, and daily caps.   |
+| `aegis.claimblocks.selllock.bypass` | Bypass the ClaimBlocks sell-lock hold timer.                |
+| `aegis.admin.bypass-limits`         | Ignore maximum plot size and plot count limits.             |
+
 
 ***
-✅ Recommended LuckPerms Setup
+✅ Recommended LuckPerms Setup (or any permission plugin)
 Suggested permissions for the default player group.
 
 🛠️ Core Permissions
@@ -227,3 +230,18 @@ Suggested permissions for the default player group.
 * aegis.unsell
 
 * aegis.auction
+
+***
+💱 ClaimBlocks Permissions (Recommended if you use the system)
+
+Essential if utilizing the integrated ClaimBlocks economy system:
+
+* aegis.ledger — View transaction history / ledger.
+
+* aegis.claimblocks.exchange — Access exchange rates and exchange help.
+
+* aegis.claimblocks.buy — Permission to purchase ClaimBlocks.
+
+* aegis.claimblocks.sell — Permission to sell ClaimBlocks (if server allows it).
+
+* aegis.earn.blocks — Enable playtime ClaimBlocks earning.
