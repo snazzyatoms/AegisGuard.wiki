@@ -1,77 +1,75 @@
-# 📥 Installation Guide
+# Installation
 
-AegisGuard is designed for a drop-in installation. Whether you run a single Survival server or a high-performance Folia network, the process is simple.
+AegisGuard is designed for a straightforward installation on single servers and larger Paper or Folia networks.
 
-## 📋 Prerequisites
-Before installing, ensure your realm meets these requirements.
+## Requirements
 
-| Requirement | Details |
+Confirm that the server meets these requirements before installing.
+
+| Requirement | Supported Version / Software |
 | :--- | :--- |
-| **Java Version** | **Java 17** or newer (Required for MC 1.18+). |
-| **Server Software** | Spigot, Paper, Purpur, Pufferfish, or **Folia**. |
-| **Minecraft Version** | 1.16.5 — 1.20.4+ |
+| Java | Java 17 or newer |
+| Server Software | Spigot, Paper, Purpur, Pufferfish, or Folia |
+| Minecraft | `1.16.5` through current supported releases |
 
-> **⚠️ Note:** Legacy versions (1.8 - 1.12) are **not** supported due to outdated API limitations.
-
----
-
-## 🚀 Step-by-Step Setup
-
-### 1. Download the Artifact
-Get the latest stable release from our official sources.
-* [**GitHub Releases**](https://github.com/snazzyatoms/AegisGuard/releases) (Recommended)
-* [**SpigotMC Page**](#)
-
-### 2. Install the Plugin
-1.  **Stop** your server completely (`stop` command).
-2.  Drag the `AegisGuard.jar` file into your server's `/plugins` folder.
-3.  **Start** the server.
-
-### 3. Verify Installation
-Once the server is live, check your console for the startup message. You should see the Aegis awakening:
-> `[AegisGuard] Folia detected. Enabling Folia-compatible schedulers.`
-> `[AegisGuard] AegisGuard v1.0.0 enabled.`
-
-Run the command `/ag` in-game. If the GUI opens, you are ready!
+> **Note:** Minecraft versions `1.8` through `1.12` are not supported because of legacy API limitations.
 
 ---
 
-## 🧩 Optional Dependencies (Highly Recommended)
-AegisGuard works standalone, but these plugins unlock its full potential.
+## Install AegisGuard
 
-| Plugin | Feature Unlocked |
+### 1. Download
+
+Download the latest stable AegisGuard release from an official source:
+
+- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases) - Recommended
+- [SpigotMC](#)
+
+### 2. Add the Plugin
+
+1. Stop the server completely with the `stop` command.
+2. Place `AegisGuard.jar` in the server's `plugins` folder.
+3. Start the server.
+
+### 3. Confirm It Loaded
+
+After the server starts, check the console for the AegisGuard enable message. Folia servers should also report that Folia-compatible scheduling has been enabled.
+
+Run `/ag` in game. If AegisGuard responds or opens the Guardian Codex, the installation is complete.
+
+---
+
+## Optional Dependencies
+
+AegisGuard works without dependencies. Install the following plugins to enable additional features.
+
+| Plugin | Enables |
 | :--- | :--- |
-| **[Vault](https://www.spigotmc.org/resources/vault.34315/)** | Enables **Economy**, **Upkeep**, and **Marketplace**. (Requires an economy plugin like EssentialsX). |
-| **[Dynmap](https://www.spigotmc.org/resources/dynmap.274/)** | Adds live **Map Rendering** of all claims (Green for players, Red for Server). |
-| **[PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)** | Adds chat placeholders like `%aegis_owner%` and `%aegis_plot_name%`. |
-| **[LuckPerms](https://luckperms.net/)** | Essential for managing **Permissions** and User Groups. |
+| [Vault](https://www.spigotmc.org/resources/vault.34315/) | Economy features, upkeep, and marketplace support. Requires a compatible economy provider. |
+| [Dynmap](https://www.spigotmc.org/resources/dynmap.274/) | Live claim rendering on the server map. |
+| [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | AegisGuard placeholders for chat, scoreboards, and other integrations. |
+| [LuckPerms](https://luckperms.net/) | Permission and group management. |
 
 ---
 
-## 🔄 Updating
-To update AegisGuard to a newer version:
-1.  **Stop** the server.
-2.  **Delete** the old `.jar` file.
-3.  **Upload** the new `.jar` file.
-4.  **Restart** the server.
+## Updating
 
-> *Note: Your `config.yml`, `messages.yml`, and database (`plots.yml` or SQL) will be preserved automatically.*
+Use this process when updating AegisGuard:
+
+1. Stop the server completely.
+2. Remove the previous `AegisGuard.jar` from the `plugins` folder.
+3. Add the new `AegisGuard.jar`.
+4. Start the server.
+
+> **Your data is preserved.** Updating does not remove `config.yml`, `messages.yml`, or existing plot data stored in `plots.yml` or a configured SQL database. Back up the server before every update.
 
 ---
 
-<div align="center">
+## Support
 
-<br/>
+- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases)
+- [SpigotMC](#)
+- [Support Discord](#)
+- [Report an Issue](#)
 
-### 🛡️ Forged by Aegis Divine 🛡️
-*Protecting realms with code and spirit.*
-
-[**Support Discord**](#) &nbsp;•&nbsp; [**Spigot Page**](#) &nbsp;•&nbsp; [**Report an Issue**](#)
-
-<br/>
-
-*"Simple. Steadfast. Eternal."*
-<br/>
-Made with ❤️ for the Minecraft Community.
-
-</div>
+> *Simple. Steadfast. Eternal.*
