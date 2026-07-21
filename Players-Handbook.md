@@ -1,282 +1,254 @@
-# 📖 The Player's Handbook
+# Player Handbook
 
-Welcome, traveler. This handbook will teach you how to protect land, grow your claim, and make the most of **AegisGuard v1.2.6**.
+Welcome to **AegisGuard** `v1.2.7`.
+
+This handbook explains how to claim land, manage access, grow your territory, use travel and economy features, and protect your community.
+
+> **Server Configuration:** AegisGuard features can be enabled, disabled, or customized by the server owner. If a command, menu option, or feature is unavailable, contact the server staff.
 
 ---
 
-## 🪄 Claiming Land
+## Quick Start Guide
 
-1. Run **`/ag wand`** to receive the **Aegis Scepter**.
-2. **Right-click** the first corner of the land you want.
+1. Run `/ag wand` to receive your **Aegis Scepter**.
+2. **Right-click** the first corner of your desired plot.
+3. **Left-click** the opposite diagonal corner.
+4. Run `/ag claim` to create the claim.
+5. Run `/ag menu` to manage claim settings, roles, and permissions.
+6. Run `/ag setspawn` to set your claim home point.
+
+---
+
+## Claiming Land
+
+### Create a Claim
+
+1. Run `/ag wand` to receive the **Aegis Scepter**.
+2. **Right-click** the first corner of the area you want to protect.
 3. **Left-click** the opposite corner.
-4. Run **`/ag claim`** to confirm the claim.
+4. Run `/ag claim` to confirm the selection.
 
-### 📌 Notes
+> The **Aegis Scepter** is used exclusively to select land. It is not intended to be placed as a block.
 
-- The wand is meant to **mark land**, not place itself on the ground.
-- On many servers, new players receive the wand automatically on first join.
-- Depending on server settings, the wand may be consumed on a successful claim.
+Depending on server configuration, new players may receive a scepter automatically. The scepter may also be consumed when a claim is successfully created.
 
 ---
 
-## ⚙️ Managing Your Plot
+## Managing Your Claim
 
-Once your land is claimed, use **`/ag menu`** to open the main **AegisGuard Menu**.
+Run `/ag menu` while inside your claim to open the AegisGuard management menu.
 
-From there, you can manage the most important parts of your plot.
+### Claim Settings
 
-### 🚩 Claim Settings
+Use **Claim Settings** to control how players and world mechanics interact with your land.
 
-Open **Claim Settings** to control the rules of your land.
+| Setting | Purpose |
+| :--- | :--- |
+| **PvP** | Allow or prevent player combat inside the claim. |
+| **Mob Protection** | Restrict hostile mobs in protected areas. |
+| **Fire and Explosions** | Reduce griefing risks from fire, TNT, and creepers. |
+| **Containers and Interactions** | Control access to chests, doors, switches, blocks, and other interactions. |
+| **Shop Interact** | Allow market or TradeStall interactions where supported. |
+| **Safe Zone** | Apply additional visitor-safety rules to the claim. |
 
-Common settings include:
+> Some advanced settings, including flight-related controls, may require progression, permissions, or staff access.
 
-- **PvP:** Allow or block combat inside the plot
-- **Mob Protection:** Keep hostile mobs out of safer claims
-- **Fire / Explosions:** Reduce destructive griefing risks
-- **Containers / Interactions:** Control who can open, use, or interact
-- **Shop Interact:** Allow local market and TradeStall style usage where supported
-- **Safe Zone:** Make the plot behave more safely for visitors
+### Roles and Members
 
-> **Note:** Some special settings, such as flight-related controls, may depend on progression or admin access.
+Open **Roles** from the management menu to control access to your claim.
 
-### 👥 Roles and Members
+You can:
 
-Open **Roles** to manage who can access your land.
+- Add or remove trusted players.
+- Assign roles such as **Member**, **Guest**, or **Helper**.
+- Fine-tune which actions each role can perform.
+- Restrict unwanted players from entering the claim boundary.
 
-This is where you can:
-
-- add trusted players
-- remove trusted players
-- manage members, guests, and elevated helpers
-- prevent unwanted players from entering your plot
-
-Different roles can grant different levels of access depending on server configuration.
+Use roles and claim settings together to create clear access rules for friends, tenants, visitors, and community members.
 
 ---
 
-## 🏙️ Building an Empire
+## Subplots and Zones
 
-### 🏗️ Subplots and Zones
+Subplots allow you to divide a larger claim into smaller managed areas, including rental rooms, market stalls, shared base sections, hotel spaces, and private quarters.
 
-Want to build a hotel, marketplace, shared base wing, or rental room? Use subplots.
+### Create a Subplot
 
-#### Fast subplot creation
+1. Stand inside a claim you manage.
+2. Use the **Aegis Scepter** to select two corners within that claim.
+3. Run one of the following commands:
 
-1. Stand inside a plot you manage.
-2. Use the **Aegis Scepter** to mark two corners inside that plot.
-3. Run **`/ag subplot [name]`** or **`/ag subzone [name]`**.
+```text
+/ag subplot <name>
+/ag subzone <name>
+```
 
-That new area will appear in the **Zone Manager**, where it can be used for rooms, rentals, stalls, and other managed spaces.
+### Zone Manager
 
-#### Zone Manager
+Run the following command to open the Zone Manager:
 
-Use **`/ag zone`** to manage:
+```text
+/ag zone
+```
 
-- rental rooms
-- rentable market areas
-- guest access
-- room controls
-- hotel-style spaces
+The Zone Manager can be used to manage existing subplots and may support:
 
-### 👥 Group Plots
+- Rental rooms and hotel-style spaces.
+- Rentable market areas and TradeStalls.
+- Guest and tenant access controls.
+- Room-specific permissions and interaction settings.
+- Shared base sections and community spaces.
 
-AegisGuard also supports **group-first** claiming.
-
-Use:
-
-- **`/ag group create <name>`**
-- **`/ag group invite <player>`**
-- **`/ag group deposit <amount>`**
-- **`/ag group claim`**
-
-This lets multiple players build toward a shared plot and treasury together.
+Available zone features depend on the server configuration.
 
 ---
 
-## 📈 Plot Ascension
+## Group Claims
 
-Your land can grow stronger over time.
+Group claims allow multiple players to build together, manage shared land, and contribute to a unified treasury.
 
-- Run **`/ag level`** to open **Plot Ascension**
-- Upgrade your plot to unlock stronger bonuses
-- View your current tier, active bonuses, and next rewards
+| Command | Action |
+| :--- | :--- |
+| `/ag group create <name>` | Establish a new group identity. |
+| `/ag group invite <player>` | Invite a player to your group. |
+| `/ag group deposit <amount>` | Contribute funds to the shared treasury. |
+| `/ag group claim` | Claim land under the group's ownership. |
 
-Possible benefits may include:
-
-- stronger plot perks
-- additional member capacity
-- new claim advantages
-- progression-based unlocks
+Use group claims when a town, guild, building team, or community project needs shared ownership, collaborative resources, and group-level land management.
 
 ---
 
-## ⛏️ Frontier Expansion
+## Territory Progression
 
-Need more room? **Frontier Expansion** is AegisGuard’s land expansion system.
+### Plot Ascension
 
-It is still your normal **plot expansion** system, but with a stronger name and more polished presentation.
+Plot Ascension allows your claim to level up and unlock enhanced capabilities over time.
 
-Use the **Expansion / Frontier Expansion** menu to:
+```text
+/ag level
+```
 
-- request more land
-- review the next size tier
-- see cost and growth details
-- track pending requests
+Use the Plot Ascension menu to review your current tier, active benefits, upgrade requirements, and future rewards.
 
-> **Future Note:** You may also see **Expansion Horizons** mentioned in the GUI. That is a future-facing concept for even more advanced territory growth later on.
+Possible progression benefits include:
 
----
+- Additional member-capacity limits.
+- Stronger claim perks and defense mechanics.
+- Progression-based territory advantages.
+- Access to advanced server-configured features.
 
-## 🧭 Travel and Navigation
+### Frontier Expansion
 
-AegisGuard includes a travel system so you do not need to memorize coordinates.
+Frontier Expansion is AegisGuard's claim-growth system.
 
-### Set Your Plot Home
+Use the **Expansion** menu to review and apply for available growth options:
 
-- Stand where you want visitors or yourself to land
-- Run **`/ag setspawn`**
+- Request additional land area.
+- Review next-tier plot sizes.
+- View costs and expansion requirements.
+- Track pending expansion requests.
 
-### Return Home
-
-- Run **`/ag home`**
-
-### Visit Trusted Plots
-
-- Run **`/ag visit`**
-- Or open the **Travel** menu from the main GUI
-
-This can show:
-
-- trusted plots
-- your own plots
-- server waypoints
-
-If you rent a room or zone, travel tools may also help you return there quickly.
+Expansion limits, requirements, and costs are configured by the server.
 
 ---
 
-## 💰 Markets, Selling, and TradeStalls
+## Travel and Navigation
 
-AegisGuard 1.2.6 includes a stronger market system.
+AegisGuard includes built-in navigation tools so you can move between your claims and approved destinations easily.
 
-### Global and Local Market
+| Command | Action |
+| :--- | :--- |
+| `/ag setspawn` | Set your claim's default teleport point. |
+| `/ag home` | Teleport directly to your claim home. |
+| `/ag visit <player or claim>` | Visit public plots or trusted player claims. |
 
-Use:
+The **Travel Menu** may provide access to:
 
-- **`/ag market`** for the main market
-- **`/ag market local`** for plot-based market access where available
+- Your personal claims.
+- Trusted player plots.
+- Public server waypoints.
+- Rental zones.
+- Market destinations.
+- Other server-approved locations.
 
-### Selling Your Plot
+---
 
-- **`/ag sell <price>`** to list your plot
-- **`/ag unsell`** to remove it from sale
+## Economy, Markets, and TradeStalls
+
+### Market Commands
+
+| Command | Action |
+| :--- | :--- |
+| `/ag market` | Open the global market menu. |
+| `/ag market local` | Access the local market for the current plot or zone. |
+
+### Selling Land
+
+| Command | Action |
+| :--- | :--- |
+| `/ag sell <price>` | List your active claim for sale. |
+| `/ag unsell` | Remove your claim listing from the market. |
 
 ### TradeStalls
 
-Some servers may use **TradeStalls**, AegisGuard’s built-in shopfront system.
+TradeStalls provide protected, plot-based shopfronts where players can browse items through a dedicated interface.
 
-TradeStalls let players browse plot-based market stalls through a protected GUI rather than a raw chest alone.
+Depending on server configuration, TradeStalls may support:
 
-Depending on the server setup, TradeStalls can work with:
+- Server economy currency.
+- **ClaimBlocks**.
+- Compatible external shop plugins.
+- Rental stalls and market zones.
 
-- money
-- ClaimBlocks
-- external market/shop plugins
+### ClaimBlocks
 
----
+ClaimBlocks can be used for land expansion, claim upgrades, and economic trading.
 
-## 💱 ClaimBlocks
+| Command | Action |
+| :--- | :--- |
+| `/ag blocks` | View your current ClaimBlock balance. |
+| `/ag blocks buy <amount>` | Purchase additional ClaimBlocks. |
+| `/ag blocks sell <amount>` | Sell unused ClaimBlocks. |
+| `/ag blocks earnings <on, off, or status>` | Manage passive earning tracking. |
+| `/ag ledger` | Review your ClaimBlock transaction history. |
 
-Some servers use **ClaimBlocks** as part of land progression.
-
-Use:
-
-- **`/ag ledger`**
-- **`/ag blocks`**
-- **`/ag blocks buy <amount>`**
-- **`/ag blocks sell <amount>`**
-- **`/ag blocks earnings <on|off|status>`**
-
-ClaimBlocks may be earned through playtime if the server has that enabled.
+Some servers may also allow ClaimBlocks to be earned through playtime or other configured activities.
 
 ---
 
-## 🛡️ Security and Moderation
+## Security and Moderation
 
-You are the ruler of your land. If someone is causing trouble:
+Use these commands to manage unwanted visitors and secure your territory.
 
-- **`/ag kick <player>`** removes them from your plot
-- **`/ag ban <player>`** blocks them from entering
-- **`/ag unban <player>`** removes that restriction later
+| Command | Action |
+| :--- | :--- |
+| `/ag kick <player>` | Remove a player from your claim. |
+| `/ag ban <player>` | Prevent a player from entering your claim. |
+| `/ag unban <player>` | Remove an entry ban from a player. |
 
-You can also use **Roles** and **Claim Settings** to reduce problems before they start.
-
----
-
-## 📐 Resizing
-
-Need more space right away?
-
-1. Stand in your plot
-2. Run **`/ag resize <direction> <amount>`**
-
-Example:
-
-```bash
-/ag resize north 5
-```
-
-That expands the north border by 5 blocks, assuming the resize is allowed and does not overlap another plot.
+> **Best Practice:** Combine moderation commands with **Roles** and **Claim Settings** through `/ag menu` to control entry, combat, and interaction rules over the long term.
 
 ---
 
-## 📚 The Guardian's Guide
+## In-Game Help and Resources
 
-If you ever forget how something works:
+Need help while playing?
 
-- open **`/ag menu`**
-- click the **Guardian's Guide / Info Book**
+1. Run `/ag menu`.
+2. Select the **Guardian's Guide** or **Info Book**.
 
-The guide explains:
+The guide contains step-by-step information for AegisGuard systems, including:
 
-- claiming
-- travel
-- security
-- menus
-- economy
-- identity
-- advanced systems
-
----
-
-## ✅ Quick Start
-
-If you only need the shortest version:
-
-1. **`/ag wand`**
-2. Right-click one corner
-3. Left-click the other corner
-4. **`/ag claim`**
-5. **`/ag menu`** to manage everything else
+- Claiming land.
+- Managing settings and roles.
+- Subplots and zones.
+- Group claims.
+- Territory progression.
+- Travel and navigation.
+- Economy and ClaimBlocks.
+- Markets and TradeStalls.
+- Security and moderation.
 
 ---
 
-## 🏁 Final Tip
-
-AegisGuard is designed so you do not need to memorize everything at once.
-
-Start with:
-
-- claiming land
-- opening the menu
-- setting your home
-- managing your roles and settings
-
-Then grow into:
-
-- subplots
-- group plots
-- Frontier Expansion
-- Plot Ascension
-- Local Market and TradeStalls
+> *Simple. Steadfast. Eternal.*
