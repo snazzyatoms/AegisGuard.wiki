@@ -1,236 +1,426 @@
-## 🔧 Dependency Setup
+# AegisGuard API
 
-## 🛠 (Maven/Gradle)
+This page documents the public integration API for **AegisGuard** `v1.2.7`.
 
-To build against AegisGuard, you must add the **JitPack** repository first.
+The API is intended for plugin developers who need to read plot data, perform supported economy and ClaimBlock operations, manage selections, check protection state, or listen for plot events.
 
-### Maven
-```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-
-<dependencies>
-    <dependency>
-        <groupId>com.github.snazzyatoms</groupId>
-        <artifactId>AegisGuard</artifactId>
-        <version>1.2.6.1</version>
-        <scope>provided</scope>
-    </dependency>
-</dependencies>
-```
-
-### 🟩 Gradle (Kotlin DSL)
-```
-repositories {
-    mavenCentral()
-    maven { url 'https://jitpack.io' }
-}
-
-dependencies {
-    
-    compileOnly 'com.github.snazzyatoms:AegisGuard:1.2.6.1'
-}
-
-
-```
+> **Scope:** This page focuses on runtime integration. Use the public API facade rather than internal managers so integrations remain compatible as AegisGuard evolves.
 
 ---
 
+## Public API Entry Point
 
-### 🛠️ Common Examples
-
----
-
-### 1️⃣ Check if a Location is inside a Plot
+Use `AegisGuardProvider` to resolve the live API instance.
 
 ```java
-Location loc = player.getLocation();
-Plot plot = api.store().getPlotAt(loc);
+import com.aegisguard.api.AegisGuardAPI;
+import com.aegisguard.api.AegisGuardProvider;
+
+AegisGuardAPI api = AegisGuardProvider.get();
+
+if (api == null) {
+    // AegisGuard is not installed, not enabled, or its API is unavailable.
+    return;
+}
+```
+
+You can also use the optional helper:
+
+```java
+AegisGuardProvider.optional().ifPresent(api -> {
+    // Use the AegisGuard API here.
+});
+```
+
+Check whether the API is currently available:
+
+```java
+if (AegisGuardProvider.isAvailable()) {
+    // AegisGuard is enabled and the public API is available.
+}
+```
+
+---
+
+## API Services
+
+The `AegisGuardAPI` interface is the supported integration facade.
+
+| Method | Purpose |
+| :--- | :--- |
+| `plugin()` | Returns the live AegisGuard plugin instance. |
+| `version()` | Returns the active AegisGuard version string. |
+| `plots()` | Provides plot lookup, listing, overlap, and save operations. |
+| `claimBlocks()` | Provides ClaimBlock balance and transaction operations. |
+| `economy()` | Provides supported economy operations and currency formatting. |
+| `selections()` | Provides selection and supported claim-confirmation operations. |
+| `protection()` | Provides supported flag, mob-protection, and safe-zone checks. |
+
+```java
+AegisGuardAPI api = AegisGuardProvider.get();
+
+if (api != null) {
+    String version = api.version();
+    // Use the current AegisGuard version if needed.
+}
+```
+
+---
+
+## Plot Access
+
+Use `api.plots()` for supported plot lookups and persistence operations.
+
+### Look Up a Plot at a Location
+
+```java
+import com.aegisguard.data.Plot;
+import org.bukkit.Location;
+
+Location location = player.getLocation();
+Plot plot = api.plots().getPlotAt(location);
 
 if (plot != null) {
-    player.sendMessage("You are standing in " + plot.getOwnerName() + "'s plot!");
+    player.sendMessage("You are standing in a protected plot.");
 } else {
-    player.sendMessage("This land is wild/unclaimed.");
+    player.sendMessage("This land is unclaimed.");
 }
-
 ```
-2️⃣ Check Player Permissions in a Plot
-Check if a player has rights to build, interact, or open containers in a specific location.
+
+### Look Up Plots by Owner or ID
 
 ```java
-Plot plot = api.store().getPlotAt(block.getLocation());
+import java.util.UUID;
+
+UUID ownerId = player.getUniqueId();
+
+// All plots owned by a player.
+var ownedPlots = api.plots().getPlots(ownerId);
+
+// A specific plot owned by a player.
+Plot ownedPlot = api.plots().getPlot(ownerId, plotId);
+
+// A plot by its unique plot ID, regardless of owner.
+Plot plotById = api.plots().getPlotById(plotId);
+```
+
+### Browse Plot Collections
+
+```java
+var allPlots = api.plots().getAllPlots();
+var plotsForSale = api.plots().getPlotsForSale();
+var plotsForAuction = api.plots().getPlotsForAuction();
+var worldPlots = api.plots().getPlotsInWorld("world");
+```
+
+### Check for Overlap
+
+```java
+boolean overlaps = api.plots().isAreaOverlapping(
+        null,
+        "world",
+        100, 100,
+        120, 120
+);
+
+if (overlaps) {
+    // The requested area overlaps an existing plot.
+}
+```
+
+Pass an existing plot as the first argument when checking a resize or edit that should ignore that plot's own area.
+
+### Save a Modified Plot
+
+When an integration changes supported plot data directly, save it through the public plot service.
+
+```java
+Plot plot = api.plots().getPlotAt(player.getLocation());
 
 if (plot != null) {
-    // Check if player has BUILD permission in this plot
-    // The plugin handles role checks (Owner, Member, Guest) automatically.
-    if (plot.hasPermission(player.getUniqueId(), "BUILD", api)) {
-        // Allowed
-    } else {
-        // Denied
-    }
-}
-
-```
-3️⃣ Create a Plot Programmatically
-```java
-UUID ownerUUID = player.getUniqueId();
-Location corner1 = new Location(world, 100, 64, 100);
-Location corner2 = new Location(world, 120, 64, 120);
-
-// Create the plot (automatically saves to DB/YML and handles indexing)
-api.store().createPlot(ownerUUID, corner1, corner2);
-```
-4️⃣ Modify Plot Flags
-```java
-Plot plot = api.store().getPlotAt(loc);
-
-if (plot != null) {
-    // Turn off PvP
     plot.setFlag("pvp", false);
-    
-    // Turn on Flight (New in v1.0.2)
-    plot.setFlag("fly", true);
-    
-    // Save changes to disk/database
-    api.store().setDirty(true);
+    api.plots().savePlot(plot);
 }
 ```
-5️⃣ Work with Zones (Sub-Claims) – v1.1.0+
-```java
-// Check if a specific block location is inside a rented sub-zone
-Zone zone = plot.getZoneAt(block.getLocation());
 
-if (zone != null) {
-    if (zone.isRented()) {
-        player.sendMessage("This area is rented by: " + Bukkit.getOfflinePlayer(zone.getRenter()).getName());
+Use `savePlotSync(plot)` only when a synchronous save is explicitly required. Prefer `savePlot(plot)` during normal gameplay operations.
+
+---
+
+## Plot Permissions and Protection
+
+Use AegisGuard as the source of truth for claim access decisions. Do not recreate role, member, guest, or owner logic in an external plugin.
+
+### Check a Player Permission in a Plot
+
+```java
+Plot plot = api.plots().getPlotAt(block.getLocation());
+
+if (plot != null) {
+    boolean canBuild = plot.hasPermission(
+            player.getUniqueId(),
+            "BUILD",
+            api.plugin()
+    );
+
+    if (canBuild) {
+        // The player has permission to build in this plot.
     } else {
-        player.sendMessage("This area is for rent! Price: $" + zone.getRentPrice());
+        // The player does not have permission to build in this plot.
     }
 }
 ```
----
-🔌 AegisGuard Event API
----
-Developers can listen to these custom events to extend AegisGuard's functionality, cancel actions, or trigger custom rewards.
 
-Package: com.aegisguard.api.events
+### Check Supported Protection State
 
-```  
-1️⃣ PlotClaimEvent
+```java
+Plot plot = api.plots().getPlotAt(player.getLocation());
 
-Fired when a player attempts to claim a new plot using the Scepter or command.
-
-Cancellable: ✅ Yes
-
-Use Case: Prevent claiming in specific biomes, charge custom currencies, or enforce stricter limits.
-
-Methods:
-
-getPlayer(): The player attempting the claim.
-
-getPlot(): The Plot object being created (contains bounds, world, etc.).
+if (plot != null) {
+    boolean pvpEnabled = api.protection().isFlagEnabled(plot, "pvp");
+    boolean mobsProtected = api.protection().isMobProtectionEnabled(plot);
+    boolean safeZone = api.protection().isSafeZoneEnabled(plot);
+}
 ```
 
+### Toggle a Safe Zone
 
-```
-2️⃣ PlotDeleteEvent
+```java
+Plot plot = api.plots().getPlotAt(player.getLocation());
 
-Fired when a plot is unclaimed by a player or removed by an admin.
-
-Cancellable: ❌ No (Monitor only)
-
-Use Case: Log data, refund items, or clean up custom holograms associated with the plot.
-
-Methods:
-
-getPlot(): The Plot object being deleted.
-
-Note: This event fires before the data is removed from the database.
-```
-
-```
-3️⃣ PlotEnterEvent
-
-Fired when a player crosses the border into a plot.
-
-Cancellable: ✅ Yes
-
-Use Case: Implement "Entry Fees," restricting access to specific ranks, or playing custom sounds.
-
-Behavior: If cancelled, the player is bounced back to their previous location.
-
-Methods:
-
-getPlayer(): The player entering the plot.
-
-getPlot(): The Plot they are entering.
-```
-
-```
-4️⃣ PlotLeaveEvent
-
-Fired when a player crosses the border out of a plot.
-
-Cancellable: ❌ No
-
-Use Case: Remove buffs, send "Goodbye" titles, or clear custom scoreboards.
-
-Methods:
-
-getPlayer(): The player leaving the plot.
-
-getPlot(): The Plot they just left.
-```
-
-```
-5️⃣ PlotLevelUpEvent
-
-Fired when a player successfully upgrades their plot level via the /ag level menu.
-
-Cancellable: ❌ No
-
-Use Case: Broadcast a global message, give rare items as a reward, or unlock third-party plugin features.
-
-Methods:
-
-getPlayer(): The player performing the upgrade.
-
-getPlot(): The plot being upgraded.
-
-getNewLevel(): The integer level the plot has just reached (e.g., 5).
+if (plot != null) {
+    api.protection().toggleSafeZone(plot, true);
+    api.plots().savePlot(plot);
+}
 ```
 
 ---
-📝 Example Listener
 
-Here is how to listen to these events in your own plugin:
+## ClaimBlocks API
+
+Use `api.claimBlocks()` for supported ClaimBlock balances, affordability checks, and balance changes.
+
+```java
+import java.util.UUID;
+
+UUID playerId = player.getUniqueId();
+
+long total = api.claimBlocks().getTotalBlocks(playerId);
+long used = api.claimBlocks().getUsedBlocks(playerId);
+long available = api.claimBlocks().getAvailableBlocks(playerId);
+```
+
+### Spend or Refund ClaimBlocks
+
+```java
+UUID playerId = player.getUniqueId();
+long cost = 250L;
+
+if (api.claimBlocks().canAfford(playerId, cost)) {
+    boolean spent = api.claimBlocks().spend(playerId, cost);
+
+    if (spent) {
+        // Complete the purchase or reward flow.
+    }
+}
+
+// Refund a previously charged amount when appropriate.
+api.claimBlocks().refund(playerId, 250L);
+```
+
+### Award ClaimBlocks
+
+```java
+UUID playerId = player.getUniqueId();
+
+api.claimBlocks().addEarned(playerId, 50L);
+api.claimBlocks().addBonus(playerId, 100L);
+api.claimBlocks().addBought(playerId, 500L);
+api.claimBlocks().addBoughtFromExchange(playerId, 500L);
+```
+
+### Manage Playtime Earnings
+
+```java
+boolean enabled = api.claimBlocks().isPlaytimeEarningEnabled(player.getUniqueId());
+api.claimBlocks().setPlaytimeEarningEnabled(player.getUniqueId(), false);
+```
+
+Call `invalidateOwnerCache(playerId)` only when an external integration has a valid reason to force a ClaimBlock owner-cache refresh.
+
 ---
+
+## Economy API
+
+Use `api.economy()` for supported currency checks, withdrawals, deposits, balances, and formatted output.
+
+Available currency types are:
+
+- `CurrencyType.VAULT`
+- `CurrencyType.CLAIM_BLOCKS`
+- `CurrencyType.EXP`
+- `CurrencyType.LEVEL`
+- `CurrencyType.ITEM`
+
+### Check and Withdraw Currency
+
+```java
+import com.aegisguard.economy.CurrencyType;
+
+double price = 100.0D;
+
+if (api.economy().isVaultReady()
+        && api.economy().has(player, price, CurrencyType.VAULT)) {
+
+    boolean withdrawn = api.economy().withdraw(player, price, CurrencyType.VAULT);
+
+    if (withdrawn) {
+        // Complete the purchase or service.
+    }
+}
+```
+
+### Deposit and Format Currency
+
+```java
+import com.aegisguard.economy.CurrencyType;
+
+api.economy().deposit(player, 25.0D, CurrencyType.VAULT);
+
+double balance = api.economy().getBalance(player, CurrencyType.VAULT);
+String formatted = api.economy().format(balance, CurrencyType.VAULT);
+```
+
+---
+
+## Selection API
+
+Use `api.selections()` to work with the current player selection through the supported selection service.
+
+```java
+import org.bukkit.Location;
+
+Location firstCorner = new Location(player.getWorld(), 100, 64, 100);
+Location secondCorner = new Location(player.getWorld(), 120, 64, 120);
+
+api.selections().setLoc1(player, firstCorner);
+api.selections().setLoc2(player, secondCorner);
+
+if (api.selections().hasSelection(player)) {
+    long area = api.selections().getSelectionArea(player);
+    // Review the selected area before confirming a claim.
+}
+```
+
+### Confirm a Claim
+
+```java
+// Confirm a standard player claim using the current selection.
+api.selections().confirmClaim(player);
+
+// Confirm a server claim using the current selection.
+api.selections().confirmClaim(player, true);
+```
+
+### Clear or Resize a Selection
+
+```java
+api.selections().clearSelection(player);
+
+// Use a supported resize mode and amount.
+api.selections().resizePlot(player, "north", 5);
+```
+
+---
+
+## Event API
+
+Custom events are located in:
+
+```text
+com.aegisguard.api.events
+```
+
+All plot events expose common plot information through their shared event base classes.
+
+| Method | Available On | Purpose |
+| :--- | :--- | :--- |
+| `getPlot()` | All plot events | Returns the affected `Plot`. |
+| `getPlotId()` | All plot events | Returns the plot UUID. |
+| `getOwnerId()` | All plot events | Returns the plot owner UUID. |
+| `getWorldName()` | All plot events | Returns the plot world name. |
+| `getPlayer()` | Player plot events | Returns the player involved in the event. |
+| `getPlayerId()` | Player plot events | Returns the involved player's UUID. |
+
+### PlotClaimEvent
+
+`PlotClaimEvent` is fired when a player attempts to create a plot through the supported claim flow.
+
+- **Cancellable:** Yes.
+- **Timing:** Fired before the plot is added to the store.
+- **Use Cases:** Restrict claims in custom areas, enforce custom limits, or charge external currencies.
+
+### PlotDeleteEvent
+
+`PlotDeleteEvent` is fired when a plot is removed by a player or administrator.
+
+- **Cancellable:** No.
+- **Timing:** Fired after the plot is removed from AegisGuard's in-memory indexes and before storage processing completes.
+- **Use Cases:** Record audit data, remove external visuals, or perform external cleanup.
+
+### PlotEnterEvent
+
+`PlotEnterEvent` is fired when a player crosses into a different plot.
+
+- **Cancellable:** Yes.
+- **Timing:** Fired before the movement transition completes.
+- **Cancellation Behavior:** Cancelling the event cancels the underlying movement transition.
+- **Use Cases:** Restrict entry, enforce custom access rules, apply entry fees, or play custom effects.
+
+### PlotLeaveEvent
+
+`PlotLeaveEvent` is fired when a player leaves a plot.
+
+- **Cancellable:** No.
+- **Use Cases:** Remove external effects, send messages, or clear custom scoreboards.
+
+### PlotLevelUpEvent
+
+`PlotLevelUpEvent` is fired during a successful Plot Ascension upgrade.
+
+- **Cancellable:** No.
+- **Use Cases:** Broadcast achievements, award external rewards, or unlock third-party features.
+- **Important:** Use `getNewLevel()` for the target level. The event is fired before the plot's stored level is updated.
+
+---
+
+## Example Event Listener
+
+Register Bukkit listeners normally in your plugin. The following example blocks entry for players without a custom permission and rewards a Plot Ascension milestone.
+
 ```java
 import com.aegisguard.api.events.PlotEnterEvent;
 import com.aegisguard.api.events.PlotLevelUpEvent;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-public class MyAegisListener implements Listener {
+public final class MyAegisListener implements Listener {
 
     @EventHandler
     public void onPlotEnter(PlotEnterEvent event) {
-        // Example: Restrict entry to players with a permission
-        if (!event.getPlayer().hasPermission("my.custom.entry")) {
+        if (!event.getPlayer().hasPermission("myplugin.plot.entry")) {
             event.setCancelled(true);
-            event.getPlayer().sendMessage("You need a pass to enter!");
+            event.getPlayer().sendMessage("You need permission to enter this area.");
         }
     }
 
     @EventHandler
-    public void onLevelUp(PlotLevelUpEvent event) {
-        // Example: Broadcast huge achievement
+    public void onPlotLevelUp(PlotLevelUpEvent event) {
         if (event.getNewLevel() == 50) {
-            Bukkit.broadcastMessage("⭐ " + event.getPlayer().getName() + " just reached MAX LEVEL on their plot!");
+            Bukkit.broadcastMessage(
+                    event.getPlayer().getName() + " reached Plot Ascension level 50."
+            );
         }
     }
 }
@@ -238,13 +428,16 @@ public class MyAegisListener implements Listener {
 
 ---
 
-### 📌 Tips for Developers
+## Developer Guidelines
 
-AegisGuard is the source of truth for all land/permission checks.
+- Resolve AegisGuard through `AegisGuardProvider`; do not depend on internal manager classes.
+- Check for API availability before using AegisGuard services.
+- Use `api.plots()` for plot lookups and saves.
+- Use `plot.hasPermission(..., api.plugin())` for plot role and access checks rather than duplicating AegisGuard permission logic.
+- Use public services for ClaimBlocks, economy, selections, and protection state.
+- Keep event handlers fast. Do not perform long-running database or network work on the server thread.
+- Test integrations on a staging server before deploying them to production.
 
-Use plot.hasPermission() rather than recreating logic.
+---
 
-Explore the API with:
-
-AegisGuard api = AegisGuard.plugin;
-
+> *Simple. Steadfast. Eternal.*
