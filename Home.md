@@ -1,25 +1,29 @@
-# 🛡️ Welcome to AegisGuard
-### *Simple. Steadfast. Eternal.*
+# AegisGuard
+### Simple. Steadfast. Eternal.
 
-**AegisGuard** is the next-generation land protection ecosystem for Minecraft. Built natively for **Folia** and **Paper**, it combines high-performance protection with a living, breathing economy and RPG progression.
+AegisGuard is a modern land-protection plugin for Minecraft, built for Paper and Folia servers. It combines reliable claim security with economy features, RPG-style progression, and accessible in-game management tools.
 
-## 🚀 Why AegisGuard?
-Unlike traditional claim plugins that just "protect blocks," AegisGuard turns land into an asset.
+## Why AegisGuard?
+
+Land is more than protected space. It can become part of your server's economy, communities, and player progression.
 
 | Feature | Description |
 | :--- | :--- |
-| **⚡ Folia Native** | Multi-threaded performance. No main-thread lag. |
-| **🏙️ Empire Building** | Sub-Claims (Rentable Zones), RPG Plot Leveling, and Economy. |
-| **🖥️ Ultimate GUI** | Manage flags, members, and settings without commands. |
-| **🧭 Travel System** | Visual menu to visit friends or public Server Warps. |
-| **🛡️ Active Security** | Anti-Sniper protection and Mob Vaporizers. |
+| Folia Ready | Designed for Paper and Folia environments with performance in mind. |
+| Land Management | Create and manage claims, members, permissions, and settings in game. |
+| Empire Building | Build sub-claims, rentable zones, plot progression, and economy-driven communities. |
+| Guardian Codex | Use a clear GUI to manage claims without relying on commands for every action. |
+| Travel System | Visit friends, public destinations, and server warps through visual menus. |
+| Active Security | Protect claims with anti-sniper tools, mob vaporizers, and configurable safeguards. |
 
 ---
 
-### 🏁 Quick Start
-1. **Get the Scepter:** Type `/ag wand`.
-2. **Select Land:** Right-click one corner, Left-click the other.
-3. **Claim:** Type `/ag claim`.
-4. **Manage:** Type `/ag menu` to open the **Guardian Codex**.
+## Quick Start
 
-> *"Forged to shield thy lands from peril and strife."*
+1. Run `/ag wand` to receive the claim-selection scepter.
+2. Right-click the first corner of the area.
+3. Left-click the opposite corner.
+4. Run `/ag claim` to create the claim.
+5. Run `/ag menu` to open the Guardian Codex and manage it.
+
+> "Forged to shield thy lands from peril and strife."
