@@ -1,206 +1,240 @@
-# 🔐 Permissions & Commands
+# Permissions and Commands
 
-This page lists the main commands and recommended permissions for **AegisGuard v1.2.6**.
+This reference lists the main commands and recommended permissions for **AegisGuard** `v1.2.7`.
 
-> **Important notes**
+> **Important Notes**
 >
-> - **Claim Status** was removed from the main player flow in **v1.2.6**.
-> - **Biome Studio** was also removed from the active plugin flow.
-> - **Frontier Expansion** is AegisGuard’s upgraded presentation for **land expansion**. It is still your plot-expansion system, just with a stronger identity and more polished GUI flow.
-> - In **v1.2.6**, the most important permission bundles are:
->   - `aegis.user` for regular players
->   - `aegis.admin` for staff/admins
+> - **Claim Status** is no longer part of the primary player flow.
+> - **Biome Studio** is not part of the active plugin flow.
+> - **Frontier Expansion** is AegisGuard's current presentation for land expansion. It remains the plot-expansion system, presented through a more distinct identity and GUI flow.
+> - The recommended permission bundles are `aegis.user` for regular players and `aegis.admin` for administrators.
 
 ---
 
-## 🏠 Player Essentials
+## Player Essentials
 
 Basic commands for claiming, travel, and personal plot management.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `/ag wand` | `aegis.user` | Receive the **Aegis Scepter** for normal claim selection. |
-| `/ag claim` | `aegis.user` | Claim the selected area as your personal plot. |
+| `/ag claim` | `aegis.user` | Claim the selected area as a personal plot. |
 | `/ag unclaim` | `aegis.user` | Remove the plot you are standing in. |
 | `/ag menu` | `aegis.user` | Open the main AegisGuard menu. |
-| `/ag help` | `aegis.user` | View the command/help summary. |
-| `/ag cost` | `aegis.user` | Preview claim cost before confirming. |
-| `/ag resize <north\|south\|east\|west> <amount>` | `aegis.user` | Expand or shrink your plot. |
-| `/ag setspawn` | `aegis.user` | Set your plot’s home point. |
-| `/ag home` | `aegis.user` | Teleport to your plot’s home point. |
+| `/ag help` | `aegis.user` | View the command and help summary. |
+| `/ag cost` | `aegis.user` | Preview a claim cost before confirming. |
+| `/ag resize <direction> <amount>` | `aegis.user` | Expand or shrink a plot. Directions are `north`, `south`, `east`, or `west`. |
+| `/ag setspawn` | `aegis.user` | Set a plot home point. |
+| `/ag home` | `aegis.user` | Teleport to a plot home point. |
 | `/ag visit` | `aegis.user` | Open the Travel menu. |
 | `/ag stuck` | `aegis.user` | Escape to a safer nearby location. |
 | `/ag rename <name>` | `aegis.user` | Set a custom plot name. |
-| `/ag setdesc <text>` | `aegis.user` | Set your plot description. |
-| `/ag welcome <message>` | `aegis.user` | Set a plot welcome message. Leave blank to clear it. |
-| `/ag farewell <message>` | `aegis.user` | Set a plot farewell message. Leave blank to clear it. |
+| `/ag setdesc <text>` | `aegis.user` | Set a plot description. |
+| `/ag welcome <message>` | `aegis.user` | Set a plot welcome message. Leave the message blank to clear it. |
+| `/ag farewell <message>` | `aegis.user` | Set a plot farewell message. Leave the message blank to clear it. |
 
 ---
 
-## 🔔 Notifications
+## Notifications
 
-AegisGuard 1.2.6 separates claim greetings from admin updates.
+AegisGuard separates claim greetings from administrative updates.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `/ag notify` | `aegis.notify` | Show notification help and current behavior. |
-| `/ag notify greetings [on\|off]` | `aegis.notify` | Toggle claim enter/exit notifications. |
-| `/ag notify admin [on\|off]` | `aegis.notify` | Toggle admin-style updates sent to eligible players. |
-| `/ag notify all [on\|off]` | `aegis.notify` | Toggle both greeting and admin notifications together. |
+| `/ag notify greetings <on or off>` | `aegis.notify` | Toggle claim enter and exit notifications. |
+| `/ag notify admin <on or off>` | `aegis.notify` | Toggle administrative updates for eligible players. |
+| `/ag notify all <on or off>` | `aegis.notify` | Toggle greeting and administrative notifications together. |
 
-### 📌 Notification Notes
+### Notification Notes
 
-- If the server uses **per-player notification mode**, players can manage their own preferences.
-- If the server forces notifications on or off globally, player toggles may be limited.
-- Staff may also use:
-  - `aegis.notify.bypass`
-  - `aegis.notify.others`
+- Servers using per-player notification mode allow players to manage their own preferences.
+- Servers that force notifications globally may limit player toggles.
+- Staff may also use `aegis.notify.bypass` and `aegis.notify.others`.
 
 ---
 
-## 🏙️ Empire Building
+## Empire Building
 
-Commands that grow, organize, or improve land.
+Commands that grow, organize, and improve land.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
-| `/ag merge <north\|south\|east\|west>` | `aegis.user` | Merge your plot with an adjacent plot you own. |
+| :--- | :--- | :--- |
+| `/ag merge <direction>` | `aegis.user` | Merge a plot with an adjacent plot you own. Directions are `north`, `south`, `east`, or `west`. |
 | `/ag zone` | `aegis.user` | Open the Zone Manager for rentals, rooms, and sub-areas. |
-| `/ag subplot [name]` | `aegis.user` | Create a subplot from your current wand selection inside your plot. |
-| `/ag subzone [name]` | `aegis.user` | Alias for `/ag subplot`. |
+| `/ag subplot <name>` | `aegis.user` | Create a subplot from the current wand selection inside your plot. |
+| `/ag subzone <name>` | `aegis.user` | Alias for `/ag subplot`. |
 | `/ag level` | `aegis.user` | Open **Plot Ascension**. |
 | `/ag like` | `aegis.user` | Like the plot you are currently visiting. |
 
-### 📌 Frontier Expansion
+### Frontier Expansion
 
-**Frontier Expansion** is the current name for AegisGuard’s **land expansion** system.
+**Frontier Expansion** is the AegisGuard name for the land-expansion system.
 
-It is still the same core idea:
-- expand your plot
-- request more land
-- grow your territory
+It allows players to:
 
-The newer name simply gives the system a stronger identity and more polished presentation in the GUI.
+- Expand a plot.
+- Request additional land.
+- Grow territory through the available expansion flow.
+
+The system retains the purpose of standard plot expansion while providing a clearer identity and more polished GUI presentation.
 
 ---
 
-## 👥 Groups & Shared Plots
+## Groups and Shared Plots
 
 Commands for shared progression and group-owned land.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `/ag group create <name>` | `aegis.user` | Create a new plot group. |
-| `/ag group invite <player>` | `aegis.user` | Invite a nearby player to your group. |
-| `/ag group accept <name>` | `aegis.user` | Accept a pending group invite. |
+| `/ag group invite <player>` | `aegis.user` | Invite a nearby player to the group. |
+| `/ag group accept <name>` | `aegis.user` | Accept a pending group invitation. |
 | `/ag group status` | `aegis.user` | View group treasury and membership details. |
 | `/ag group deposit <amount>` | `aegis.user` | Deposit money into the shared group treasury. |
-| `/ag group claim` | `aegis.user` | Claim the first group plot from your wand selection. |
-| `/ag group leave` | `aegis.user` | Leave your current group. |
-| `/ag group kick <player>` | `aegis.user` | Remove a player from your group if you are the leader. |
-| `/ag group disband` | `aegis.user` | Disband your current group if allowed. |
+| `/ag group claim` | `aegis.user` | Claim the first group plot from the current wand selection. |
+| `/ag group leave` | `aegis.user` | Leave the current group. |
+| `/ag group kick <player>` | `aegis.user` | Remove a player from the group when you are the leader. |
+| `/ag group disband` | `aegis.user` | Disband the current group when allowed. |
 
 ---
 
-## 🛡️ Plot Moderation
+## Plot Moderation
 
 Owner-level tools for managing behavior on your land.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `/ag kick <player>` | `aegis.user` | Remove a player from your plot. |
 | `/ag ban <player>` | `aegis.user` | Block a player from entering your plot. |
-| `/ag unban <player>` | `aegis.user` | Remove a player from your ban list. |
+| `/ag unban <player>` | `aegis.user` | Remove a player from your plot ban list. |
 
 ---
 
-## 💰 Economy & Marketplace
+## Economy and Marketplace
 
-Commands for selling, browsing, ClaimBlocks, and market tools.
+Commands for selling land, browsing markets, ClaimBlocks, and related economy tools.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
-| `/ag sell <price>` | `aegis.user` | List your plot for sale. |
-| `/ag unsell` | `aegis.user` | Remove your plot from sale. |
+| :--- | :--- | :--- |
+| `/ag sell <price>` | `aegis.user` | List the current plot for sale. |
+| `/ag unsell` | `aegis.user` | Remove a plot from sale. |
 | `/ag market` | `aegis.user` | Open the main market menu. |
 | `/ag market local` | `aegis.user` | Open the Local Market for the current plot or area. |
 | `/ag market global` | `aegis.user` | Open the global market view. |
 | `/ag auction` | `aegis.user` | Open the auction browser. |
 
-### 💱 ClaimBlocks
+### ClaimBlocks
 
 | Command | Recommended Permission | Description |
-|---|---|---|
-| `/ag ledger` | `aegis.user` | View your land ledger / ClaimBlock summary. |
-| `/ag blocks` | `aegis.user` | View ClaimBlock info and help. |
+| :--- | :--- | :--- |
+| `/ag ledger` | `aegis.user` | View the land ledger and ClaimBlock summary. |
+| `/ag blocks` | `aegis.user` | View ClaimBlock information and help. |
 | `/ag blocks buy <amount>` | `aegis.claimblocks.buy` | Buy ClaimBlocks with Vault money. |
-| `/ag blocks sell <amount>` | `aegis.claimblocks.sell` | Sell ClaimBlocks if enabled by the server. |
-| `/ag blocks earnings <on\|off\|status>` | `aegis.user` | Manage passive ClaimBlock earnings if the server allows opt-out. |
+| `/ag blocks sell <amount>` | `aegis.claimblocks.sell` | Sell ClaimBlocks when enabled by the server. |
+| `/ag blocks earnings <on, off, or status>` | `aegis.user` | Manage passive ClaimBlock earnings when the server allows opt-out. |
 
-### 📌 ClaimBlocks Notes
+### ClaimBlocks Permission Notes
 
-- Exchange access is controlled by:
-  - `aegis.claimblocks.exchange`
-  - `aegis.claimblocks.buy`
-  - `aegis.claimblocks.sell`
-- Playtime earnings are controlled by:
-  - `aegis.earn.blocks`
-- Server owners may also use:
-  - `aegis.claimblocks.exchange.bypass`
-  - `aegis.claimblocks.selllock.bypass`
-  - `aegisguard.claimblocks.selllock.bypass`
+Exchange access is controlled by:
+
+- `aegis.claimblocks.exchange`
+- `aegis.claimblocks.buy`
+- `aegis.claimblocks.sell`
+
+Playtime earnings are controlled by:
+
+- `aegis.earn.blocks`
+
+Additional staff or server-owner bypass nodes include:
+
+- `aegis.claimblocks.exchange.bypass`
+- `aegis.claimblocks.selllock.bypass`
+- `aegisguard.claimblocks.selllock.bypass`
 
 ---
 
-## 👑 Server Administration
+## Server Administration
 
-High-level commands for admins, owners, and trusted staff.
+High-level commands for administrators, owners, and trusted staff.
 
 | Command | Recommended Permission | Description |
-|---|---|---|
-| `/agadmin menu` | `aegis.admin` | Open the admin control panel. |
-| `/agadmin reload` | `aegis.admin` or `aegis.reload` | Reload config and language files. |
-| `/agadmin bypass` | `aegis.admin.bypass` | Toggle protection bypass mode. |
-| `/agadmin wand` | `aegis.admin.wand` | Give yourself the **Sentinel’s Scepter** by default. |
-| `/agadmin wand server` | `aegis.admin.wand` | Explicitly receive the Sentinel’s Scepter for server-zone claiming. |
-| `/agadmin claim` | `aegis.serverzone.manage` or `aegis.admin.manage` | Confirm your current selection as a **server zone**. |
+| :--- | :--- | :--- |
+| `/agadmin menu` | `aegis.admin` | Open the administrator control panel. |
+| `/agadmin reload` | `aegis.admin` or `aegis.reload` | Reload configuration and language files. |
+| `/agadmin bypass` | `aegis.admin.bypass` | Toggle protection-bypass mode. |
+| `/agadmin wand` | `aegis.admin.wand` | Receive the **Sentinel's Scepter** by default. |
+| `/agadmin wand server` | `aegis.admin.wand` | Explicitly receive the Sentinel's Scepter for server-zone claiming. |
+| `/agadmin claim` | `aegis.serverzone.manage` or `aegis.admin.manage` | Confirm the current selection as a server zone. |
 | `/agadmin wand migration` | `aegis.admin.wand` | Receive the migration wand. |
 | `/agadmin doctor` | `aegis.admin` | Generate a diagnostics report. |
 | `/agadmin snapshot here [reason]` | `aegis.admin` | Create a manual recovery snapshot for the current plot. |
 | `/agadmin restore here` | `aegis.admin` | Restore the latest snapshot for the current plot. |
 
-### 📌 Server Zone Claiming
+### Server Zone Claiming
 
-In **v1.2.6**, server plots are claimed like this:
+Create a server zone with the following process:
 
-1. `/agadmin wand server`
-2. Right-click first corner
-3. Left-click second corner
-4. `/agadmin claim`
+1. Run `/agadmin wand server`.
+2. Right-click the first corner.
+3. Left-click the second corner.
+4. Run `/agadmin claim`.
 
-That creates a **server zone**, not a personal player claim.
+This creates a **server zone**, not a personal player claim.
+
+### Server Plot Management
+
+Server plots and server zones are staff-owned protected areas. Use them for spawn, public hubs, marketplaces, event grounds, staff facilities, infrastructure, and other areas that should not belong to an individual player.
+
+Use the administrator panel to access available server-plot controls:
+
+```text
+/agadmin menu
+```
+
+The following permissions are recommended for staff who need to create or manage server plots.
+
+| Permission | Purpose |
+| :--- | :--- |
+| `aegis.admin` | Grants the standard administrator command bundle and access to the admin control panel. |
+| `aegis.serverzone.manage` | Allows management of server zones and staff-owned protected areas. |
+| `aegis.admin.manage` | Allows management of plots owned by other players when staff intervention is required. |
+| `aegis.admin.wand` | Allows use of the Sentinel's Scepter for server-zone and migration selections. |
+| `aegis.admin.bypass` | Allows protection-bypass mode when needed for authorized maintenance. |
+| `aegis.admin.bypass-limits` | Allows staff to ignore normal plot-size and limit restrictions. |
+
+### Recommended Server-Plot Workflow
+
+1. Open `/agadmin menu` to review available administrative controls.
+2. Use `/agadmin wand server` to receive the Sentinel's Scepter.
+3. Select the required server area with a right-click first corner and left-click second corner.
+4. Run `/agadmin claim` to create the server zone.
+5. Use the administrator panel and `aegis.serverzone.manage` permission to maintain server-owned areas.
+6. Use `/agadmin bypass` only for authorized maintenance inside protected land.
+
+> **Staff Guidance:** Grant `aegis.serverzone.manage` only to trusted staff. Server zones protect shared server infrastructure and should be managed separately from regular player claims.
 
 ---
 
-## 🧳 Migration Tools
+## Migration Tools
 
-> **Permission:** `aegis.admin.migrate`
+> **Required Permission:** `aegis.admin.migrate`
 
 | Command | Recommended Permission | Description |
-|---|---|---|
-| `/agadmin migrate` | `aegis.admin.migrate` | Open the migration wizard / GUI. |
+| :--- | :--- | :--- |
+| `/agadmin migrate` | `aegis.admin.migrate` | Open the migration wizard or GUI. |
 | `/agadmin migrate help` | `aegis.admin.migrate` | Show migration help. |
-| `/agadmin migrate list` | `aegis.admin.migrate` | Show supported detected migration sources. |
+| `/agadmin migrate list` | `aegis.admin.migrate` | List supported detected migration sources. |
 | `/agadmin migrate preview <source>` | `aegis.admin.migrate` | Preview what would be imported. |
-| `/agadmin migrate import <source>` | `aegis.admin.migrate` | Start the import flow for a supported source. |
+| `/agadmin migrate import <source>` | `aegis.admin.migrate` | Start an import for a supported source. |
 | `/agadmin migrate import <source> --force` | `aegis.admin.migrate` | Import with overlap-forcing behavior. |
-| `/agadmin migrate import <source> --world=<name>` | `aegis.admin.migrate` | Import only one world. |
+| `/agadmin migrate import <source> --world=<name>` | `aegis.admin.migrate` | Import one world only. |
 | `/agadmin migrate import <source> --no-trusted` | `aegis.admin.migrate` | Skip trusted members during import. |
 | `/agadmin migrate import <source> --no-flags` | `aegis.admin.migrate` | Skip flags during import. |
 
-### ✅ Migration Examples
+### Migration Examples
 
-```bash
+```text
 /agadmin migrate list
 /agadmin migrate preview griefprevention
 /agadmin migrate import griefprevention
@@ -208,72 +242,72 @@ That creates a **server zone**, not a personal player claim.
 /agadmin migrate import lands --world=survival
 ```
 
-### 📝 Migration Notes
+### Migration Notes
 
-- Preview first on larger servers.
-- Use world filters for gradual migration.
-- Use `--force` carefully.
-- Supported import sources currently include:
-  - `griefprevention` / `gp`
-  - `griefdefender` / `gd`
+- Preview migrations before importing on larger servers.
+- Use world filters for gradual migrations.
+- Use `--force` carefully because it permits overlap-forcing behavior.
+- Supported import sources include:
+  - `griefprevention` or `gp`
+  - `griefdefender` or `gd`
   - `lands`
 
 ---
 
-## 🧷 Staff Bypass & Utility Permissions
+## Staff Bypass and Utility Permissions
 
-Useful optional nodes for trusted staff or high-level admin roles.
+Useful optional nodes for trusted staff and elevated server roles.
 
 | Permission | Description |
-|---|---|
-| `aegis.notify.bypass` | Receive plot notifications even when normal toggles are restricted. |
+| :--- | :--- |
+| `aegis.notify.bypass` | Receive plot notifications when normal toggles are restricted. |
 | `aegis.notify.others` | Manage notification preferences for other players. |
 | `aegis.claimblocks.exchange.bypass` | Bypass ClaimBlocks exchange cooldowns and limits. |
 | `aegis.claimblocks.selllock.bypass` | Bypass ClaimBlocks sell-lock restrictions. |
 | `aegisguard.claimblocks.selllock.bypass` | Legacy compatibility bypass node for older setups. |
-| `aegis.admin.bypass-limits` | Ignore normal plot size and limit restrictions. |
+| `aegis.admin.bypass-limits` | Ignore normal plot-size and limit restrictions. |
 | `aegis.admin.manage` | Manage plots owned by other players. |
 | `aegis.serverzone.manage` | Manage server zones and other staff-owned protected areas. |
 | `aegis.market.manage` | Manage public market or utility plots. |
-| `aegis.staff.co_owner` | Co-owner style staff access for elevated server roles. |
-| `aegis.staff.market_steward` | Market-steward style staff access for managed market areas. |
+| `aegis.staff.co_owner` | Grant co-owner-style staff access for elevated server roles. |
+| `aegis.staff.market_steward` | Grant market-steward-style staff access for managed market areas. |
 
 ---
 
-## ✅ Recommended LuckPerms Setup
+## Recommended LuckPerms Setup
 
 ### Regular Players
 
-The easiest setup for normal players is:
+Grant the standard player bundle:
 
-```bash
+```text
 /lp group default permission set aegis.user true
 ```
 
-If your server uses ClaimBlocks exchange and passive earnings, also consider:
+If the server uses ClaimBlocks exchange and passive earnings, also consider:
 
-```bash
+```text
 /lp group default permission set aegis.claimblocks.exchange true
 /lp group default permission set aegis.claimblocks.buy true
 /lp group default permission set aegis.claimblocks.sell true
 /lp group default permission set aegis.earn.blocks true
 ```
 
-### Admins / Owners
+### Administrators and Owners
 
-Recommended full admin bundle:
+Grant the standard administrator bundle:
 
-```bash
+```text
 /lp group admin permission set aegis.admin true
 ```
 
-If you want a full “owner/dev test” style setup:
+For a full owner or development-test setup:
 
-```bash
+```text
 /lp user <name> permission set aegis.* true
 ```
 
-### Suggested Important Bundles
+### Recommended Permission Bundles
 
 - `aegis.user`
 - `aegis.admin`
@@ -287,3 +321,7 @@ If you want a full “owner/dev test” style setup:
 - `aegis.admin.migrate`
 - `aegis.serverzone.manage`
 - `aegis.admin.wand`
+
+---
+
+> *Simple. Steadfast. Eternal.*
