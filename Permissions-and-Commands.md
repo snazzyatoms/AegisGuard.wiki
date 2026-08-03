@@ -1,12 +1,13 @@
 # Permissions and Commands
 
-This reference lists the main commands and recommended permissions for **AegisGuard** `v1.2.7`.
+This reference lists the main commands and recommended permissions for **AegisGuard** `v1.3.0`.
 
 > **Important Notes**
 >
 > - **Claim Status** is no longer part of the primary player flow.
 > - **Biome Studio** is not part of the active plugin flow.
 > - **Frontier Expansion** is AegisGuard's current presentation for land expansion. It remains the plot-expansion system, presented through a more distinct identity and GUI flow.
+> - Many 1.3.0 features are available through `/ag menu` as well as commands: Guest Passes, Emergency Lockdown, Realm Profile, Routes, Alliance Access, and the first-claim walkthrough.
 > - The recommended permission bundles are `aegis.user` for regular players and `aegis.admin` for administrators.
 
 ---
@@ -20,7 +21,7 @@ Basic commands for claiming, travel, and personal plot management.
 | `/ag wand` | `aegis.user` | Receive the **Aegis Scepter** for normal claim selection. |
 | `/ag claim` | `aegis.user` | Claim the selected area as a personal plot. |
 | `/ag unclaim` | `aegis.user` | Remove the plot you are standing in. |
-| `/ag menu` | `aegis.user` | Open the main AegisGuard menu. |
+| `/ag menu` | `aegis.user` | Open the main AegisGuard menu / Guardian Codex. |
 | `/ag help` | `aegis.user` | View the command and help summary. |
 | `/ag cost` | `aegis.user` | Preview a claim cost before confirming. |
 | `/ag resize <direction> <amount>` | `aegis.user` | Expand or shrink a plot. Directions are `north`, `south`, `east`, or `west`. |
@@ -32,12 +33,31 @@ Basic commands for claiming, travel, and personal plot management.
 | `/ag setdesc <text>` | `aegis.user` | Set a plot description. |
 | `/ag welcome <message>` | `aegis.user` | Set a plot welcome message. Leave the message blank to clear it. |
 | `/ag farewell <message>` | `aegis.user` | Set a plot farewell message. Leave the message blank to clear it. |
+| `/ag guide` | `aegis.user` | Open or replay the first-claim walkthrough. |
+| `/ag profile` | `aegis.user` | Open Realm Profile for the current plot. |
 
 ---
 
-## Notifications
+## Realm Profile and Noticeboard
 
-AegisGuard separates claim greetings from administrative updates.
+Public plot identity tools introduced and expanded in 1.3.0.
+
+| Command | Recommended Permission | Description |
+| :--- | :--- | :--- |
+| `/ag profile` | `aegis.user` | Open Realm Profile for name, category, greeting, and noticeboard tools. |
+| `/ag rename <name>` | `aegis.user` | Set a custom plot name. |
+| `/ag setdesc <text>` | `aegis.user` | Set a plot description. |
+| `/ag notice add <text>` | `aegis.user` | Post a noticeboard entry on the current plot. |
+| `/ag notice list` | `aegis.user` | List noticeboard entries. |
+| `/ag notice remove <#>` | `aegis.user` | Remove a noticeboard entry by number. |
+
+Managing Realm Profile and notices generally requires standing in a plot you can manage. Visitors may still view public profile details where discovery or travel menus expose them.
+
+---
+
+## Notifications and Preferences
+
+AegisGuard separates claim greetings from administrative updates. Players can also manage related preferences in **Settings** from `/ag menu`.
 
 | Command | Recommended Permission | Description |
 | :--- | :--- | :--- |
@@ -45,11 +65,13 @@ AegisGuard separates claim greetings from administrative updates.
 | `/ag notify greetings <on or off>` | `aegis.notify` | Toggle claim enter and exit notifications. |
 | `/ag notify admin <on or off>` | `aegis.notify` | Toggle administrative updates for eligible players. |
 | `/ag notify all <on or off>` | `aegis.notify` | Toggle greeting and administrative notifications together. |
+| `/ag guide` | `aegis.user` | Replay the optional first-claim walkthrough. |
 
 ### Notification Notes
 
 - Servers using per-player notification mode allow players to manage their own preferences.
 - Servers that force notifications globally may limit player toggles.
+- Settings may also include sound preferences and repeat-notification behavior.
 - Staff may also use `aegis.notify.bypass` and `aegis.notify.others`.
 
 ---
@@ -79,6 +101,17 @@ It allows players to:
 
 The system retains the purpose of standard plot expansion while providing a clearer identity and more polished GUI presentation.
 
+### Routes and Checkpoints
+
+Players browse staff-authored routes from **Routes** in `/ag menu`.
+
+| Access | Recommended Permission | Description |
+| :--- | :--- | :--- |
+| Routes menu | `aegis.user` | Browse routes, view the next checkpoint, and track discovery progress. |
+| Route Editor | `aegis.admin.routes` | Create and edit routes and checkpoints from the Admin GUI. |
+
+Routes do not change claim boundaries. Optional teleports and rewards are server-configured and default safely.
+
 ---
 
 ## Groups and Shared Plots
@@ -97,17 +130,50 @@ Commands for shared progression and group-owned land.
 | `/ag group kick <player>` | `aegis.user` | Remove a player from the group when you are the leader. |
 | `/ag group disband` | `aegis.user` | Disband the current group when allowed. |
 
+> Groups provide shared ownership and treasury. They are separate from **Alliance Access**.
+
 ---
 
-## Plot Moderation
+## Alliance Access
+
+Alliances share optional plot permissions. Membership alone grants nothing, and all risky toggles default **OFF**.
+
+| Command | Recommended Permission | Description |
+| :--- | :--- | :--- |
+| `/ag alliance create <name>` | `aegis.user` | Create a new alliance. |
+| `/ag alliance invite <player>` | `aegis.user` | Invite a player (leader only). |
+| `/ag alliance accept` | `aegis.user` | Accept a pending alliance invite. |
+| `/ag alliance leave` | `aegis.user` | Leave your current alliance. |
+| `/ag alliance disband` | `aegis.user` | Disband the alliance (leader only). |
+| `/ag alliance menu` | `aegis.user` | Open Alliance Access for the current context. |
+| `/ag alliance status` | `aegis.user` | View alliance name, members, and leader. |
+
+Plot owners/managers join a plot to an alliance and enable only the toggles they want:
+
+- Enter
+- Interact
+- Containers
+- Build
+- Animals
+- Friendly PvP
+
+Alliance Access never grants ownership, money control, rentals, or management rights.
+
+---
+
+## Plot Moderation and Safety
 
 Owner-level tools for managing behavior on your land.
 
-| Command | Recommended Permission | Description |
+| Command / Tool | Recommended Permission | Description |
 | :--- | :--- | :--- |
 | `/ag kick <player>` | `aegis.user` | Remove a player from your plot. |
 | `/ag ban <player>` | `aegis.user` | Block a player from entering your plot. |
 | `/ag unban <player>` | `aegis.user` | Remove a player from your plot ban list. |
+| Guest Passes menu | `aegis.user` | Issue temporary, self-expiring access from `/ag menu`. |
+| Emergency Lockdown menu | `aegis.user` | Quickly restrict sensitive actions from `/ag menu`. |
+
+Guest Passes and Emergency Lockdown require standing in a plot you can manage. Guest Passes never overwrite permanent roles. Lockdown is reversible and does not delete the claim.
 
 ---
 
@@ -171,6 +237,17 @@ High-level commands for administrators, owners, and trusted staff.
 | `/agadmin snapshot here [reason]` | `aegis.admin` | Create a manual recovery snapshot for the current plot. |
 | `/agadmin restore here` | `aegis.admin` | Restore the latest snapshot for the current plot. |
 
+### Admin GUI Tools in 1.3.0
+
+From `/agadmin menu`, trusted staff may also access:
+
+| Tool | Recommended Permission | Description |
+| :--- | :--- | :--- |
+| Route Editor | `aegis.admin.routes` | Create and maintain exploration routes and checkpoints. |
+| Audit Ledger | `aegis.admin` | Review audited staff and safety actions such as restore, repair, migration, bypass, Guest Pass, Lockdown, and Alliance changes. |
+| Doctor / Repair | `aegis.admin` / repair nodes as configured | Scan and repair common data issues. |
+| Snapshot tools | `aegis.admin` | Create and restore recovery snapshots. |
+
 ### Server Zone Claiming
 
 Create a server zone with the following process:
@@ -202,6 +279,7 @@ The following permissions are recommended for staff who need to create or manage
 | `aegis.admin.wand` | Allows use of the Sentinel's Scepter for server-zone and migration selections. |
 | `aegis.admin.bypass` | Allows protection-bypass mode when needed for authorized maintenance. |
 | `aegis.admin.bypass-limits` | Allows staff to ignore normal plot-size and limit restrictions. |
+| `aegis.admin.routes` | Allows the Route Editor for exploration routes and checkpoints. |
 
 ### Recommended Server-Plot Workflow
 
@@ -268,6 +346,7 @@ Useful optional nodes for trusted staff and elevated server roles.
 | `aegis.admin.bypass-limits` | Ignore normal plot-size and limit restrictions. |
 | `aegis.admin.manage` | Manage plots owned by other players. |
 | `aegis.serverzone.manage` | Manage server zones and other staff-owned protected areas. |
+| `aegis.admin.routes` | Create and edit Routes and Checkpoints. |
 | `aegis.market.manage` | Manage public market or utility plots. |
 | `aegis.staff.co_owner` | Grant co-owner-style staff access for elevated server roles. |
 | `aegis.staff.market_steward` | Grant market-steward-style staff access for managed market areas. |
@@ -293,12 +372,24 @@ If the server uses ClaimBlocks exchange and passive earnings, also consider:
 /lp group default permission set aegis.earn.blocks true
 ```
 
+If notification toggles are permission-gated on your server:
+
+```text
+/lp group default permission set aegis.notify true
+```
+
 ### Administrators and Owners
 
 Grant the standard administrator bundle:
 
 ```text
 /lp group admin permission set aegis.admin true
+```
+
+For staff who should edit exploration routes:
+
+```text
+/lp group admin permission set aegis.admin.routes true
 ```
 
 For a full owner or development-test setup:
@@ -321,6 +412,7 @@ For a full owner or development-test setup:
 - `aegis.admin.migrate`
 - `aegis.serverzone.manage`
 - `aegis.admin.wand`
+- `aegis.admin.routes`
 
 ---
 
