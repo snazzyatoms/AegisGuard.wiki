@@ -1,6 +1,6 @@
 # The Land Economy
 
-In **AegisGuard** `v1.2.7`, land is more than protected space. Depending on server configuration, it can be expanded, maintained, sold, rented, shared, and traded through connected land and economy systems.
+In **AegisGuard** `v1.3.0`, land is more than protected space. Depending on server configuration, it can be expanded, maintained, sold, rented, shared, and traded through connected land and economy systems.
 
 The AegisGuard land economy can include:
 
@@ -12,8 +12,11 @@ The AegisGuard land economy can include:
 - Group treasuries.
 - TradeStalls.
 - Local Market access.
+- Optional route-completion rewards where enabled.
 
 > **Server Configuration:** Economy features, costs, limits, permissions, and currencies are controlled by the server owner. Not every system is enabled on every server.
+
+> **Upgrade note:** Existing 1.2.7 economy data and configuration remain valid in 1.3.0. New systems such as Guest Passes, Lockdown, Realm Profiles, Routes, and Alliance Access do not take ownership of plots, treasuries, rentals, or market listings.
 
 ---
 
@@ -23,7 +26,7 @@ AegisGuard supports flexible land-economy setups. A server may use one or more o
 
 | Economy Model | Typical Uses |
 | :--- | :--- |
-| **Vault Money** | Claiming, expansion, markets, upkeep, and other configured land costs. |
+| **Vault Money** | Claiming, expansion, markets, upkeep, optional route rewards, and other configured land costs. |
 | **ClaimBlocks** | Land progression, claim costs, exchanges, TradeStalls, and related systems. |
 | **Group Treasury** | Shared group claims, cooperative growth, and group-funded expenses. |
 | **TradeStalls** | Player storefronts using server money or ClaimBlocks where supported. |
@@ -34,7 +37,7 @@ Use `/ag menu` and the available economy menus to see which systems are active o
 
 ## ClaimBlocks
 
-ClaimBlocks are a core land-progression and trading resource in AegisGuard `v1.2.7`.
+ClaimBlocks are a core land-progression and trading resource in AegisGuard `v1.3.0`.
 
 They may be used for:
 
@@ -43,6 +46,7 @@ They may be used for:
 - Progressing through server-configured growth systems.
 - Buying and selling through the ClaimBlocks Exchange.
 - Acting as a TradeStall currency on supported servers.
+- Receiving optional route-completion rewards when the server enables them.
 
 ### ClaimBlocks Commands
 
@@ -136,6 +140,7 @@ When allowed by the server, players can use the market to:
 - Browse claims for sale.
 - Preview listed land.
 - Purchase plots directly.
+- Review public plot identity details such as Realm Profile information where available.
 
 ---
 
@@ -226,6 +231,8 @@ Subplots can support landlord-style gameplay and community development:
 - Collect rent where enabled.
 - Use managed areas for Local Market activity.
 
+> Temporary **Guest Passes** can help contractors or event helpers work on a plot without becoming permanent tenants or trusted members. Guest Passes never transfer ownership or rental contracts.
+
 ---
 
 ## Group Treasury
@@ -248,6 +255,15 @@ The shared treasury can support:
 
 This allows group land to operate as a cooperative project rather than relying on one player to own and fund everything alone.
 
+### Groups vs Alliances
+
+| System | Economy role |
+| :--- | :--- |
+| **Group Claims** | Shared ownership and a shared treasury for cooperative land costs. |
+| **Alliance Access** | Optional plot-permission sharing only. It never grants money, rentals, ownership, or management rights. |
+
+Use groups when players need to fund and own land together. Use alliances when plots should share limited access without merging economies.
+
 ---
 
 ## Frontier Expansion
@@ -269,9 +285,20 @@ Some server menus may reference **Expansion Horizons**. This is a future-facing 
 
 ---
 
+## Routes and Optional Rewards
+
+If the server enables **Routes and Checkpoints**, exploration can include small optional rewards such as:
+
+- Server money.
+- ClaimBlocks.
+
+Rewards are configured by staff and are never required to browse or discover routes. Routes do not expand claims, sell land, or alter market listings.
+
+---
+
 ## Final Thoughts
 
-In AegisGuard `v1.2.7`, land is not something you claim once and forget.
+In AegisGuard `v1.3.0`, land is not something you claim once and forget.
 
 Land can become:
 
@@ -281,6 +308,7 @@ Land can become:
 - A market district.
 - A hotel.
 - A TradeStall economy.
+- A public destination with a Realm Profile.
 - A long-term progression path.
 
 That is the foundation of the AegisGuard land economy.
