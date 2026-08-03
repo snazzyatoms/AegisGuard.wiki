@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-This FAQ covers common questions about **AegisGuard** `v1.2.7`.
+This FAQ covers common questions about **AegisGuard** `v1.3.0`.
 
 > **Server Configuration:** AegisGuard is highly configurable. Commands, costs, economy routes, integrations, and optional systems may differ between servers.
 
@@ -8,7 +8,7 @@ This FAQ covers common questions about **AegisGuard** `v1.2.7`.
 
 ## Is AegisGuard compatible with Folia?
 
-**Yes.** AegisGuard `v1.2.7` declares Folia support and detects Folia at startup.
+**Yes.** AegisGuard `v1.3.0` declares Folia support and detects Folia at startup.
 
 On Folia, AegisGuard uses compatible global-region, entity-region, and asynchronous scheduling paths where appropriate. On standard servers, it uses the normal Bukkit scheduler path.
 
@@ -18,15 +18,25 @@ AegisGuard is designed for modern Paper-compatible servers and also includes a s
 
 ## Which Minecraft and Java versions are supported?
 
-AegisGuard `v1.2.7` targets the modern Minecraft server ecosystem.
+AegisGuard `v1.3.0` targets the modern Minecraft server ecosystem.
 
 | Requirement | Supported Target |
 | :--- | :--- |
 | Minecraft Server API | `1.20+` |
-| Java | Java `17` or newer |
+| Java | **Java `21` or newer** |
 | Server Software | Paper and Folia are recommended; a standard Bukkit or Spigot path is also included. |
 
-Legacy Minecraft versions, including `1.8` through `1.12`, are not supported.
+Legacy Minecraft versions, including `1.8` through `1.12`, are not supported. Servers still on Java 17 must upgrade the JVM before running 1.3.0.
+
+---
+
+## Can I update from 1.2.7 to 1.3.0 without losing claims?
+
+**Yes.** Existing 1.2.7 claims, configs, and plot data remain valid.
+
+On startup, AegisGuard migrates configuration schema safely when needed and adds new systems with safe defaults. Back up `plugins/AegisGuard/` and any SQL database before updating, then verify claims after the first boot.
+
+New 1.3.0 systems such as Guest Passes, Emergency Lockdown, Realm Profiles, Routes, and Alliance Access do not wipe ownership, money, rentals, or permanent roles.
 
 ---
 
@@ -44,11 +54,13 @@ To run a free-claim server, configure claim and related costs appropriately and 
 
 ## Can players pay with items, experience, or levels instead of money?
 
-AegisGuard `v1.2.7` includes currency types for Vault money, ClaimBlocks, experience, levels, and items. The default configuration routes primary player economy features through Vault and can fall back to ClaimBlocks where supported.
+AegisGuard `v1.3.0` includes currency types for Vault money, ClaimBlocks, experience, levels, and items. The default configuration routes primary player economy features through Vault and can fall back to ClaimBlocks where supported.
 
 The configuration also includes item-cost settings, such as a material and amount. Before enabling an item, experience, or level-based payment flow on a live server, test the configured feature on a staging server to confirm that it is wired into the intended action.
 
 For the standard supported economy flow, use Vault with a compatible economy provider or ClaimBlocks.
+
+Optional Routes rewards may also use Vault money or ClaimBlocks when the server enables them. Those rewards are optional and do not replace the main land economy.
 
 ---
 
@@ -69,9 +81,9 @@ Recommended permissions:
 - `aegis.admin.wand`
 - `aegis.serverzone.manage`
 
-Use `/agadmin menu` to access available administrative controls for server-owned areas.
+Use `/agadmin menu` to access available administrative controls for server-owned areas, including Route Editor and Audit Ledger tools where permitted.
 
-> The older conversion flow should not be used as the primary `v1.2.7` setup method. Use the Sentinel's Scepter server-zone workflow instead.
+> The older conversion flow should not be used as the primary `v1.3.0` setup method. Use the Sentinel's Scepter server-zone workflow instead.
 
 ---
 
@@ -97,6 +109,49 @@ The subplot appears in the **Zone Manager**, where server-supported rental, room
 ```
 
 This system is suitable for apartments, hotels, market stalls, storage rooms, and other managed spaces.
+
+Temporary helpers can also use **Guest Passes** without becoming permanent tenants or trusted members. Guest Passes never transfer ownership or rental contracts.
+
+---
+
+## What are Guest Passes?
+
+Guest Passes grant temporary, self-expiring access to a plot without changing permanent roles.
+
+Plot managers can open **Guest Passes** from `/ag menu` to issue, review, and revoke passes. Presets and durations are chosen in the GUI. Passes expire automatically, even after a server restart.
+
+---
+
+## What is Emergency Lockdown?
+
+Emergency Lockdown is a fast, reversible safety switch for griefing, disputes, or maintenance.
+
+Open it from `/ag menu` while standing in a claim you manage. While active, sensitive actions are restricted until the lockdown is lifted. It does not delete the claim or wipe permanent member roles.
+
+---
+
+## What is Alliance Access?
+
+Alliance Access lets allied players share optional plot permissions.
+
+Important rules:
+
+- Membership alone grants nothing.
+- Each plot must opt in.
+- All risky toggles default **OFF**.
+- Alliance Access never grants ownership, money, rentals, or management rights.
+
+Use `/ag alliance` for membership commands, then open **Alliance Access** from `/ag menu` to join a plot and enable only the toggles you want.
+
+Alliance Access is separate from **Group Claims**. Groups share ownership and treasury. Alliances share only the permissions you enable.
+
+---
+
+## What are Realm Profiles and Routes?
+
+**Realm Profiles** let a plot present a public name, category, greeting, and noticeboard. Use `/ag profile` or the Realm Profile button in `/ag menu`.
+
+**Routes and Checkpoints** are staff-authored exploration paths. Players browse them from **Routes** in `/ag menu`. Staff with `aegis.admin.routes` can edit routes from the Admin GUI. Routes do not change claim boundaries.
 
 ---
 
@@ -125,7 +180,7 @@ To enable it:
 3. Configure values such as `revert_after_hours`, `interval_seconds`, and `revert_batch_size` for your server.
 4. Restart the server and check the console for the Wilderness Revert startup message.
 
-> **Important:** AegisGuard `v1.2.7` skips Wilderness Revert startup when the active storage backend is not SQL. Test the feature carefully on a backup or staging server before enabling it in production.
+> **Important:** AegisGuard `v1.3.0` skips Wilderness Revert startup when the active storage backend is not SQL. Test the feature carefully on a backup or staging server before enabling it in production.
 
 ---
 
@@ -149,6 +204,18 @@ Back up the server before major updates, migrations, or significant configuratio
 
 ---
 
+## Where can players replay the first-claim walkthrough?
+
+If the server enables the first-claim walkthrough, players can reopen it with:
+
+```text
+/ag guide
+```
+
+It is also available from **Settings** in `/ag menu`. The walkthrough is skippable and does not block or delay claiming.
+
+---
+
 ## What should I do if a command or menu is unavailable?
 
 Check the following before reporting an issue:
@@ -156,8 +223,9 @@ Check the following before reporting an issue:
 1. Confirm that the feature is enabled in the server configuration.
 2. Confirm that the player has the required permission.
 3. Confirm that optional dependencies, such as Vault or Dynmap, are installed and enabled when required.
-4. Restart the server after changing hook or integration settings.
-5. Review the server console and `latest.log` for AegisGuard warnings or errors.
+4. For Routes editing, confirm the staff member has `aegis.admin.routes`.
+5. Restart the server after changing hook or integration settings.
+6. Review the server console and `latest.log` for AegisGuard warnings or errors.
 
 If the issue remains, provide the server version, AegisGuard version, relevant configuration section, permissions, and the applicable console error when contacting support.
 
