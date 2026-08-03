@@ -1,6 +1,6 @@
 # Player Handbook
 
-Welcome to **AegisGuard** `v1.2.7`.
+Welcome to **AegisGuard** `v1.3.0`.
 
 This handbook explains how to claim land, manage access, grow your territory, use travel and economy features, and protect your community.
 
@@ -17,6 +17,13 @@ This handbook explains how to claim land, manage access, grow your territory, us
 5. Run `/ag menu` to manage claim settings, roles, and permissions.
 6. Run `/ag setspawn` to set your claim home point.
 
+Optional first steps after claiming:
+
+- Open **Settings** to tune greetings, notifications, and sounds.
+- Use **Realm Profile** to set your plot’s public name, category, greeting, and noticeboard.
+- Use **Guest Passes** for short-term helpers without permanent trust.
+- Replay the first-claim walkthrough any time with `/ag guide`.
+
 ---
 
 ## Claiming Land
@@ -31,6 +38,8 @@ This handbook explains how to claim land, manage access, grow your territory, us
 > The **Aegis Scepter** is used exclusively to select land. It is not intended to be placed as a block.
 
 Depending on server configuration, new players may receive a scepter automatically. The scepter may also be consumed when a claim is successfully created.
+
+If your server enables the first-claim walkthrough, AegisGuard may offer a short, skippable guide after your first claim. You can reopen it later from Settings or with `/ag guide`.
 
 ---
 
@@ -65,6 +74,76 @@ You can:
 - Restrict unwanted players from entering the claim boundary.
 
 Use roles and claim settings together to create clear access rules for friends, tenants, visitors, and community members.
+
+### Guest Passes
+
+**Guest Passes** grant temporary, self-expiring access without changing permanent roles.
+
+From `/ag menu`, open **Guest Passes** while standing in a claim you manage to:
+
+- Issue a pass to a nearby player.
+- Choose a preset such as Visitor, Event Guest, Temporary Builder, or Temporary Trusted Guest.
+- Set a duration and confirm the grant.
+- View or revoke active passes.
+
+Guest Passes expire automatically, even after a server restart, and never overwrite permanent trust.
+
+### Realm Profile and Noticeboard
+
+Use **Realm Profile** to manage your claim’s public identity:
+
+- Plot name and category
+- Greeting / welcome presentation
+- Noticeboard posts for visitors
+
+Players browsing travel destinations may see profile details and noticeboard previews where the server allows discovery.
+
+Useful commands:
+
+| Command | Action |
+| :--- | :--- |
+| `/ag profile` | Open Realm Profile for the current plot. |
+| `/ag rename <name>` | Rename the current plot. |
+| `/ag setdesc <text>` | Set the public description. |
+| `/ag notice add <text>` | Post a noticeboard entry. |
+| `/ag notice list` | List noticeboard entries. |
+| `/ag notice remove <#>` | Remove a notice by number. |
+
+### Alliance Access
+
+**Alliance Access** lets allied players share optional plot permissions. Membership alone grants nothing.
+
+1. Create or join an alliance with `/ag alliance ...`.
+2. Stand in a claim you manage and open **Alliance Access** from `/ag menu`.
+3. Join the plot to your alliance.
+4. Opt in only the toggles you want.
+
+| Toggle | Effect when enabled |
+| :--- | :--- |
+| **Enter** | Allies may enter a private plot. |
+| **Interact** | Allies may use doors and controls. |
+| **Containers** | Allies may open containers. |
+| **Build** | Allies may build and break. |
+| **Animals** | Allies may use animals and farms. |
+| **Friendly PvP** | Allies cannot hurt each other when plot PvP is otherwise open. |
+
+All risky toggles default **OFF**. Alliance Access never grants ownership, money control, rentals, or management rights.
+
+| Command | Action |
+| :--- | :--- |
+| `/ag alliance create <name>` | Form a new alliance. |
+| `/ag alliance invite <player>` | Invite a player (leader). |
+| `/ag alliance accept` | Accept a pending invite. |
+| `/ag alliance leave` | Leave your alliance. |
+| `/ag alliance disband` | Disband your alliance (leader). |
+| `/ag alliance menu` | Open Alliance Access. |
+| `/ag alliance status` | View alliance summary. |
+
+### Emergency Lockdown
+
+**Emergency Lockdown** is a fast, reversible safety switch for griefing, disputes, or maintenance.
+
+Open it from `/ag menu` while standing in a claim you manage. While active, sensitive actions are restricted until you lift the lockdown. It does not delete the claim or permanent member roles.
 
 ---
 
@@ -116,6 +195,8 @@ Group claims allow multiple players to build together, manage shared land, and c
 
 Use group claims when a town, guild, building team, or community project needs shared ownership, collaborative resources, and group-level land management.
 
+> Group claims are separate from **Alliance Access**. Groups share ownership and treasury. Alliances only share the opt-in plot permissions you enable.
+
 ---
 
 ## Territory Progression
@@ -152,7 +233,7 @@ Expansion limits, requirements, and costs are configured by the server.
 
 ---
 
-## Travel and Navigation
+## Travel, Routes, and Navigation
 
 AegisGuard includes built-in navigation tools so you can move between your claims and approved destinations easily.
 
@@ -170,6 +251,17 @@ The **Travel Menu** may provide access to:
 - Rental zones.
 - Market destinations.
 - Other server-approved locations.
+
+### Routes and Checkpoints
+
+If your server publishes exploration routes, open **Routes** from `/ag menu` to:
+
+- Browse named routes.
+- See your next checkpoint.
+- Track discovery progress.
+- Earn optional completion rewards when configured.
+
+Routes are discovery-focused. They do not change claim boundaries, and optional teleports are only available if the server enables them.
 
 ---
 
@@ -218,15 +310,37 @@ Some servers may also allow ClaimBlocks to be earned through playtime or other c
 
 ## Security and Moderation
 
-Use these commands to manage unwanted visitors and secure your territory.
+Use these tools to manage unwanted visitors and secure your territory.
 
-| Command | Action |
+| Command / Tool | Action |
 | :--- | :--- |
 | `/ag kick <player>` | Remove a player from your claim. |
 | `/ag ban <player>` | Prevent a player from entering your claim. |
 | `/ag unban <player>` | Remove an entry ban from a player. |
+| **Guest Passes** | Grant temporary access that expires automatically. |
+| **Emergency Lockdown** | Quickly restrict sensitive actions during an incident. |
+| **Alliance Access** | Share limited ally permissions only where you opt in. |
 
-> **Best Practice:** Combine moderation commands with **Roles** and **Claim Settings** through `/ag menu` to control entry, combat, and interaction rules over the long term.
+> **Best Practice:** Combine moderation commands with **Roles**, **Claim Settings**, **Guest Passes**, and **Lockdown** through `/ag menu` to control entry, combat, and interaction rules over the long term.
+
+When an action is blocked, AegisGuard often explains the next step — for example, asking for a Guest Pass, waiting for lockdown to end, or requesting trust from the owner.
+
+---
+
+## Preferences and Guidance
+
+Open **Settings** from `/ag menu` to manage personal preferences such as:
+
+- Greetings and notifications
+- Sound feedback
+- Repeat notification behavior
+- Replaying the first-claim walkthrough
+
+| Command | Action |
+| :--- | :--- |
+| `/ag guide` | Open or replay the first-claim walkthrough. |
+| `/ag notify ...` | Adjust notification preferences. |
+| `/ag menu` | Open the Guardian Codex and Settings. |
 
 ---
 
@@ -241,6 +355,9 @@ The guide contains step-by-step information for AegisGuard systems, including:
 
 - Claiming land.
 - Managing settings and roles.
+- Guest Passes, Lockdown, and Alliance Access.
+- Realm Profiles and noticeboards.
+- Routes and checkpoints.
 - Subplots and zones.
 - Group claims.
 - Territory progression.
