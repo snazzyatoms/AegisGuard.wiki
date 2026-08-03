@@ -1,10 +1,12 @@
 # AegisGuard API
 
-This page documents the public integration API for **AegisGuard** `v1.2.7`.
+This page documents the public integration API for **AegisGuard** `v1.3.0`.
 
 The API is intended for plugin developers who need to read plot data, perform supported economy and ClaimBlock operations, manage selections, check protection state, or listen for plot events.
 
 > **Scope:** This page focuses on runtime integration. Use the public API facade rather than internal managers so integrations remain compatible as AegisGuard evolves.
+
+> **1.3.0 note:** Guest Passes, Alliance Access, Emergency Lockdown, Realm Profiles, Routes, and the Staff Audit Ledger are part of the plugin runtime. For access checks, continue to use `Plot.hasPermission(...)` and the public protection helpers rather than reimplementing those systems. Existing 1.2.7 integrations that already use the public facade remain the supported approach.
 
 ---
 
@@ -149,7 +151,7 @@ Use `savePlotSync(plot)` only when a synchronous save is explicitly required. Pr
 
 ## Plot Permissions and Protection
 
-Use AegisGuard as the source of truth for claim access decisions. Do not recreate role, member, guest, or owner logic in an external plugin.
+Use AegisGuard as the source of truth for claim access decisions. Do not recreate role, member, guest, Guest Pass, Alliance Access, or owner logic in an external plugin.
 
 ### Check a Player Permission in a Plot
 
@@ -170,6 +172,39 @@ if (plot != null) {
     }
 }
 ```
+
+In `v1.3.0`, `hasPermission(...)` already accounts for:
+
+- Owner and elevated admin/bypass access
+- Permanent plot roles
+- Full-plot renter permissions where configured
+- Active **Guest Passes**
+- Opt-in **Alliance Access** grants for the plot
+
+Alliance Access never grants `MANAGE` or `MANAGE_MEMBERS`. Guest Passes never overwrite permanent roles.
+
+### Alliance Entry and Friendly PvP Helpers
+
+When an integration needs the same decisions AegisGuard uses for private-plot entry or ally-safe PvP:
+
+```java
+Plot plot = api.plots().getPlotAt(player.getLocation());
+
+if (plot != null) {
+    boolean allianceEntry = plot.allowsAllianceEntry(
+            player.getUniqueId(),
+            api.plugin()
+    );
+
+    boolean friendlyAllies = plot.areAllianceAllies(
+            attackerId,
+            victimId,
+            api.plugin()
+    );
+}
+```
+
+Both helpers default to denied. They require the plot to have joined an alliance and the matching toggle to be enabled.
 
 ### Check Supported Protection State
 
@@ -193,6 +228,12 @@ if (plot != null) {
     api.plots().savePlot(plot);
 }
 ```
+
+### Emergency Lockdown
+
+Emergency Lockdown is a plot-level safety state managed by AegisGuard. Integrations that perform sensitive actions on player land should treat an active lockdown as a reason to deny or defer non-essential edits unless the actor is an authorized admin bypassing protection.
+
+Prefer AegisGuard's own protection and management flows over inventing a second lockdown system.
 
 ---
 
@@ -248,6 +289,8 @@ api.claimBlocks().setPlaytimeEarningEnabled(player.getUniqueId(), false);
 
 Call `invalidateOwnerCache(playerId)` only when an external integration has a valid reason to force a ClaimBlock owner-cache refresh.
 
+Optional route-completion rewards in 1.3.0 may award Vault money or ClaimBlocks through AegisGuard itself. External plugins should not double-pay for the same discovery event unless that is an intentional custom design.
+
 ---
 
 ## Economy API
@@ -290,6 +333,8 @@ api.economy().deposit(player, 25.0D, CurrencyType.VAULT);
 double balance = api.economy().getBalance(player, CurrencyType.VAULT);
 String formatted = api.economy().format(balance, CurrencyType.VAULT);
 ```
+
+Alliance Access never exposes treasury, rental, or market ownership through permission grants. Keep money and rental flows on the economy, market, and group systems.
 
 ---
 
@@ -377,6 +422,8 @@ All plot events expose common plot information through their shared event base c
 - **Cancellation Behavior:** Cancelling the event cancels the underlying movement transition.
 - **Use Cases:** Restrict entry, enforce custom access rules, apply entry fees, or play custom effects.
 
+> AegisGuard itself already evaluates private-plot entry, permanent trust, Guest Passes, and Alliance Entry. Prefer those systems for normal access control, and use `PlotEnterEvent` for custom add-on rules.
+
 ### PlotLeaveEvent
 
 `PlotLeaveEvent` is fired when a player leaves a plot.
@@ -433,10 +480,12 @@ public final class MyAegisListener implements Listener {
 - Resolve AegisGuard through `AegisGuardProvider`; do not depend on internal manager classes.
 - Check for API availability before using AegisGuard services.
 - Use `api.plots()` for plot lookups and saves.
-- Use `plot.hasPermission(..., api.plugin())` for plot role and access checks rather than duplicating AegisGuard permission logic.
+- Use `plot.hasPermission(..., api.plugin())` for plot access checks rather than duplicating AegisGuard permission logic.
+- Treat Guest Passes and Alliance Access as additive AegisGuard grants already reflected by `hasPermission(...)` and the alliance helper methods.
+- Do not grant ownership, treasury, rental, or management rights through custom alliance or guest logic.
 - Use public services for ClaimBlocks, economy, selections, and protection state.
 - Keep event handlers fast. Do not perform long-running database or network work on the server thread.
-- Test integrations on a staging server before deploying them to production.
+- Test integrations on a staging server before deploying them to production, including private-plot entry and open-plot PvP with Alliance toggles both OFF and ON.
 
 ---
 
