@@ -2,12 +2,13 @@
 
 This reference lists the main commands and recommended permissions for **AegisGuard** `v1.3.0`.
 
-> **Important Notes**
+> **Important notes**
 >
-> - **Claim Status** is no longer part of the primary player flow.
+> - **Claim Status** stays on the Territory row of `/ag menu`. It is a plot snapshot (owner, protections, growth, access), not a separate primary flow.
 > - **Biome Studio** is not part of the active plugin flow.
 > - **Frontier Expansion** is AegisGuard's current presentation for land expansion. It remains the plot-expansion system, presented through a more distinct identity and GUI flow.
 > - Many 1.3.0 features are available through `/ag menu` as well as commands: Guest Passes, Emergency Lockdown, Realm Profile, Routes, Alliance Access, and the first-claim walkthrough.
+> - If a menu icon is missing, that module is turned off on this server.
 > - The recommended permission bundles are `aegis.user` for regular players and `aegis.admin` for administrators.
 
 ---
@@ -57,7 +58,7 @@ Managing Realm Profile and notices generally requires standing in a plot you can
 
 ## Notifications and Preferences
 
-AegisGuard separates claim greetings from administrative updates. Players can also manage related preferences in **Settings** from `/ag menu`.
+AegisGuard separates claim greetings from administrative updates. Players can also manage related preferences in **Settings** from `/ag menu`, including **Choose Your Language**.
 
 | Command | Recommended Permission | Description |
 | :--- | :--- | :--- |
@@ -71,7 +72,7 @@ AegisGuard separates claim greetings from administrative updates. Players can al
 
 - Servers using per-player notification mode allow players to manage their own preferences.
 - Servers that force notifications globally may limit player toggles.
-- Settings may also include sound preferences and repeat-notification behavior.
+- Settings may also include language, sound preferences, and repeat-notification behavior.
 - Staff may also use `aegis.notify.bypass` and `aegis.notify.others`.
 
 ---
@@ -88,6 +89,7 @@ Commands that grow, organize, and improve land.
 | `/ag subzone <name>` | `aegis.user` | Alias for `/ag subplot`. |
 | `/ag level` | `aegis.user` | Open **Plot Ascension**. |
 | `/ag like` | `aegis.user` | Like the plot you are currently visiting. |
+| `/ag arena` | `aegis.user` / `aegis.arena.use` | Browse Arena runs when the Arena module is on. |
 
 ### Frontier Expansion
 
@@ -99,7 +101,7 @@ It allows players to:
 - Request additional land.
 - Grow territory through the available expansion flow.
 
-The system retains the purpose of standard plot expansion while providing a clearer identity and more polished GUI presentation.
+The system retains the purpose of standard plot expansion while providing a clearer identity and more polished GUI presentation. If Expansions are turned off, that menu icon is hidden.
 
 ### Routes and Checkpoints
 
@@ -189,6 +191,9 @@ Commands for selling land, browsing markets, ClaimBlocks, and related economy to
 | `/ag market local` | `aegis.user` | Open the Local Market for the current plot or area. |
 | `/ag market global` | `aegis.user` | Open the global market view. |
 | `/ag auction` | `aegis.user` | Open the auction browser. |
+| `/ag giftblocks` | `aegis.claimblocks.gift` | Gift available ClaimBlocks to another player. |
+
+`aegis.claimblocks.gift` is included in `aegis.user`.
 
 ### ClaimBlocks
 
@@ -228,14 +233,20 @@ High-level commands for administrators, owners, and trusted staff.
 | :--- | :--- | :--- |
 | `/agadmin menu` | `aegis.admin` | Open the administrator control panel. |
 | `/agadmin reload` | `aegis.admin` or `aegis.reload` | Reload configuration and language files. |
+| `/agadmin transition` | `aegis.admin` | Confirm 1.2.7 to 1.3.0 upgrade status (aliases `upgrade`, `v130`). |
+| `/agadmin health` | `aegis.admin` | Quick staff health check. |
 | `/agadmin bypass` | `aegis.admin.bypass` | Toggle protection-bypass mode. |
 | `/agadmin wand` | `aegis.admin.wand` | Receive the **Sentinel's Scepter** by default. |
 | `/agadmin wand server` | `aegis.admin.wand` | Explicitly receive the Sentinel's Scepter for server-zone claiming. |
 | `/agadmin claim` | `aegis.serverzone.manage` or `aegis.admin.manage` | Confirm the current selection as a server zone. |
 | `/agadmin wand migration` | `aegis.admin.wand` | Receive the migration wand. |
-| `/agadmin doctor` | `aegis.admin` | Generate a diagnostics report. |
+| `/agadmin convert` | `aegis.convert` | Convert a supported plot into a server-controlled zone. |
+| `/agadmin doctor` | `aegis.admin` | Optional diagnostics report. Not required after a 1.2.7 JAR swap. |
 | `/agadmin snapshot here [reason]` | `aegis.admin` | Create a manual recovery snapshot for the current plot. |
 | `/agadmin restore here` | `aegis.admin` | Restore the latest snapshot for the current plot. |
+| `/agadmin audit` | `aegis.admin.audit` | Open the Staff Audit Ledger. |
+
+Snapshots store **claim data** (owner, bounds, flags, members). They do not copy world blocks.
 
 ### Admin GUI Tools in 1.3.0
 
@@ -244,9 +255,10 @@ From `/agadmin menu`, trusted staff may also access:
 | Tool | Recommended Permission | Description |
 | :--- | :--- | :--- |
 | Route Editor | `aegis.admin.routes` | Create and maintain exploration routes and checkpoints. |
-| Audit Ledger | `aegis.admin` | Review audited staff and safety actions such as restore, repair, migration, bypass, Guest Pass, Lockdown, and Alliance changes. |
-| Doctor / Repair | `aegis.admin` / repair nodes as configured | Scan and repair common data issues. |
-| Snapshot tools | `aegis.admin` | Create and restore recovery snapshots. |
+| Audit Ledger | `aegis.admin.audit` | Review audited staff and safety actions such as restore, repair, migration, bypass, Guest Pass, Lockdown, and Alliance changes. |
+| Doctor / Repair | `aegis.admin` / `aegis.admin.doctor.repair` | Scan and repair common data issues. Optional after upgrade. |
+| Snapshot tools | `aegis.admin` | Create and restore recovery snapshots (claim data only). |
+| Arena Admin | `aegis.arena.admin` or `aegis.arena.steward` | Configure arenas when the Arena module is on. |
 
 ### Server Zone Claiming
 
@@ -257,7 +269,7 @@ Create a server zone with the following process:
 3. Left-click the second corner.
 4. Run `/agadmin claim`.
 
-This creates a **server zone**, not a personal player claim.
+This creates a **server zone**, not a personal player claim. Wand-create and convert-to-server share one Steward pipeline.
 
 ### Server Plot Management
 
@@ -280,6 +292,7 @@ The following permissions are recommended for staff who need to create or manage
 | `aegis.admin.bypass` | Allows protection-bypass mode when needed for authorized maintenance. |
 | `aegis.admin.bypass-limits` | Allows staff to ignore normal plot-size and limit restrictions. |
 | `aegis.admin.routes` | Allows the Route Editor for exploration routes and checkpoints. |
+| `aegis.admin.audit` | Allows the Staff Audit Ledger. |
 
 ### Recommended Server-Plot Workflow
 
@@ -290,13 +303,13 @@ The following permissions are recommended for staff who need to create or manage
 5. Use the administrator panel and `aegis.serverzone.manage` permission to maintain server-owned areas.
 6. Use `/agadmin bypass` only for authorized maintenance inside protected land.
 
-> **Staff Guidance:** Grant `aegis.serverzone.manage` only to trusted staff. Server zones protect shared server infrastructure and should be managed separately from regular player claims.
+> **Staff guidance:** Grant `aegis.serverzone.manage` only to trusted staff. Server zones protect shared server infrastructure and should be managed separately from regular player claims.
 
 ---
 
 ## Migration Tools
 
-> **Required Permission:** `aegis.admin.migrate`
+> **Required permission:** `aegis.admin.migrate`
 
 | Command | Recommended Permission | Description |
 | :--- | :--- | :--- |
@@ -340,6 +353,7 @@ Useful optional nodes for trusted staff and elevated server roles.
 | :--- | :--- |
 | `aegis.notify.bypass` | Receive plot notifications when normal toggles are restricted. |
 | `aegis.notify.others` | Manage notification preferences for other players. |
+| `aegis.claimblocks.gift` | Gift ClaimBlocks (`/ag giftblocks`). Included in `aegis.user`. |
 | `aegis.claimblocks.exchange.bypass` | Bypass ClaimBlocks exchange cooldowns and limits. |
 | `aegis.claimblocks.selllock.bypass` | Bypass ClaimBlocks sell-lock restrictions. |
 | `aegisguard.claimblocks.selllock.bypass` | Legacy compatibility bypass node for older setups. |
@@ -347,6 +361,12 @@ Useful optional nodes for trusted staff and elevated server roles.
 | `aegis.admin.manage` | Manage plots owned by other players. |
 | `aegis.serverzone.manage` | Manage server zones and other staff-owned protected areas. |
 | `aegis.admin.routes` | Create and edit Routes and Checkpoints. |
+| `aegis.admin.audit` | View the Staff Audit Ledger. |
+| `aegis.admin.doctor.repair` | Run supported Doctor repairs. |
+| `aegis.arena.use` | Browse and join Arena runs. Included in `aegis.user`. |
+| `aegis.arena.spectate` | Spectate Arena runs. Included in `aegis.user`. |
+| `aegis.arena.steward` | Configure arenas on managed server plots. |
+| `aegis.arena.admin` | Bind arenas, abort runs, and resolve rewards. |
 | `aegis.market.manage` | Manage public market or utility plots. |
 | `aegis.staff.co_owner` | Grant co-owner-style staff access for elevated server roles. |
 | `aegis.staff.market_steward` | Grant market-steward-style staff access for managed market areas. |
@@ -386,10 +406,11 @@ Grant the standard administrator bundle:
 /lp group admin permission set aegis.admin true
 ```
 
-For staff who should edit exploration routes:
+For staff who should edit exploration routes or read the Audit Ledger:
 
 ```text
 /lp group admin permission set aegis.admin.routes true
+/lp group admin permission set aegis.admin.audit true
 ```
 
 For a full owner or development-test setup:
@@ -408,11 +429,13 @@ For a full owner or development-test setup:
 - `aegis.claimblocks.exchange`
 - `aegis.claimblocks.buy`
 - `aegis.claimblocks.sell`
+- `aegis.claimblocks.gift`
 - `aegis.earn.blocks`
 - `aegis.admin.migrate`
 - `aegis.serverzone.manage`
 - `aegis.admin.wand`
 - `aegis.admin.routes`
+- `aegis.admin.audit`
 
 ---
 
