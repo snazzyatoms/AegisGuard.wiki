@@ -24,18 +24,18 @@ Confirm that the server meets these requirements before installing.
 
 Download the latest stable AegisGuard **1.3.0** release from an official source:
 
-- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases) - Recommended
+- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.3.0) — Recommended
 - [SpigotMC](#)
 
-Use the main plugin jar from the release assets (for example `AegisGuard-1.3.0.jar`). Do not install API-only jars as the server plugin.
+Use the main plugin jar from the release assets: `AegisGuard-1.3.0.jar`. Do **not** install `AegisGuard-1.3.0-api.jar` or `AegisGuard-1.3.0-dev-api.jar` as the server plugin. Those are compile-time files for developers.
 
 ### 2. Add the Plugin
 
 1. Stop the server completely with the `stop` command.
-2. Place the AegisGuard jar in the server's `plugins` folder.
+2. Place `AegisGuard-1.3.0.jar` in the server's `plugins` folder.
 3. Start the server.
 
-On first launch, AegisGuard creates its data folder and writes default configuration files. Configuration schema upgrades are applied automatically when needed.
+On first launch, AegisGuard creates its data folder and writes default configuration files. Configuration schema upgrades are applied automatically when needed. Optional systems ship **on** except **wilderness revert**, which ships **off**. Third-party hooks stay off until you opt in.
 
 ### 3. Confirm It Loaded
 
@@ -43,11 +43,13 @@ After the server starts, check the console for the AegisGuard enable message. Fo
 
 Run `/ag` or `/ag menu` in game. If AegisGuard responds or opens the Guardian Codex, the installation is complete.
 
+Do **not** use Bukkit's global `/reload` command. Use `/agadmin reload` for supported configuration and language reloads. Restart the server after changing storage or integrations.
+
 ---
 
 ## Optional Dependencies
 
-AegisGuard works without dependencies. Install the following plugins to enable additional features.
+AegisGuard works without dependencies. Install the following plugins to enable additional features. Map, Discord, and protection-compat hooks stay **off** in `config.yml` until you enable them.
 
 | Plugin | Enables |
 | :--- | :--- |
@@ -62,20 +64,25 @@ AegisGuard works without dependencies. Install the following plugins to enable a
 
 Use this process when updating AegisGuard:
 
-1. Back up the full server, or at least `plugins/AegisGuard/`.
+1. Stop the server completely.
 2. Confirm the host is running **Java 21+**.
-3. Stop the server completely.
-4. Remove the previous AegisGuard jar from the `plugins` folder.
-5. Add the new AegisGuard 1.3.0 jar.
-6. Start the server.
+3. Remove the previous AegisGuard jar from the `plugins` folder.
+4. Add `AegisGuard-1.3.0.jar`.
+5. Start the server. Config and language merge run on enable. Existing plots load as-is.
+6. Confirm the upgrade with `/agadmin transition` (aliases `/agadmin upgrade`, `/agadmin v130`).
+7. Run `/agadmin doctor` only if something looks wrong.
 
-> **Your data is preserved.** Updating does not remove `config.yml`, language files, or existing plot data stored in `plots.yml` or a configured SQL database. 1.3.0 may add new files such as alliance or route data and will bump `config_schema` safely with a backup when migration runs.
+A copy of `plugins/AegisGuard/` (and world data) is recommended. It is **not** required to keep claims. The plugin also writes its own config backup when schema migration runs.
+
+> **Your data is preserved.** Updating does not remove `config.yml`, language files, or existing plot data stored in YAML or a configured SQL database. 1.3.0 may add new files such as alliance or route data and will bump `config_schema` safely with a backup when migration runs.
 
 After updating, verify:
 
+- `/agadmin transition` reports that you are on 1.3.0
 - `/ag menu` opens normally
 - Existing claims still protect correctly
 - Optional new features appear with safe defaults (Guest Passes, Lockdown, Realm Profile, Routes, Alliance Access)
+- Modules you turned off in `modules:` do not appear on the player menu
 
 ---
 
@@ -87,14 +94,14 @@ After updating, verify:
 - [ ] `/ag wand` and `/ag claim` work for a test player
 - [ ] `/ag menu` opens the Guardian Codex
 - [ ] Vault/economy is installed if you want paid claims, markets, or rewards
+- [ ] Review `modules:` if you want a protection-only server (turn extras off)
 
 ---
 
 ## Support
 
-- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases)
-- [SpigotMC](#)
-- [Support Discord](#)
-- [Report an Issue](#)
+- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.3.0)
+- [GitHub Issues](https://github.com/snazzyatoms/AegisGuard/issues)
+
 
 > *Simple. Steadfast. Eternal.*
