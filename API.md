@@ -10,6 +10,18 @@ The API is intended for plugin developers who need to read plot data, perform su
 
 ---
 
+## Adding the API to Your Plugin
+
+Compile against `AegisGuard-1.3.0-api.jar` from the [1.3.0 GitHub Release](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.3.0). Do **not** put the API jar in a Minecraft server's `/plugins` folder. Server owners install only `AegisGuard-1.3.0.jar`.
+
+Build with **Java 21**. Add AegisGuard as a softdepend in `plugin.yml`:
+
+```yaml
+softdepend: [AegisGuard]
+```
+
+---
+
 ## Public API Entry Point
 
 Use `AegisGuardProvider` to resolve the live API instance.
@@ -66,6 +78,8 @@ if (api != null) {
     // Use the current AegisGuard version if needed.
 }
 ```
+
+There is no separate public module-switchboard service. If a server turns a module off, related menus and commands are hidden, but plot records and `hasPermission(...)` remain the source of truth for land access.
 
 ---
 
@@ -232,6 +246,14 @@ if (plot != null) {
 ### Emergency Lockdown
 
 Emergency Lockdown is a plot-level safety state managed by AegisGuard. Integrations that perform sensitive actions on player land should treat an active lockdown as a reason to deny or defer non-essential edits unless the actor is an authorized admin bypassing protection.
+
+```java
+Plot plot = api.plots().getPlotAt(player.getLocation());
+
+if (plot != null && plot.isLockdownActive()) {
+    // Defer non-essential edits unless this actor is an authorized bypass.
+}
+```
 
 Prefer AegisGuard's own protection and management flows over inventing a second lockdown system.
 
@@ -478,10 +500,12 @@ public final class MyAegisListener implements Listener {
 ## Developer Guidelines
 
 - Resolve AegisGuard through `AegisGuardProvider`; do not depend on internal manager classes.
+- Compile against `AegisGuard-1.3.0-api.jar`. Never ship the API jar as a server plugin.
 - Check for API availability before using AegisGuard services.
 - Use `api.plots()` for plot lookups and saves.
 - Use `plot.hasPermission(..., api.plugin())` for plot access checks rather than duplicating AegisGuard permission logic.
 - Treat Guest Passes and Alliance Access as additive AegisGuard grants already reflected by `hasPermission(...)` and the alliance helper methods.
+- Check `plot.isLockdownActive()` before non-essential land edits.
 - Do not grant ownership, treasury, rental, or management rights through custom alliance or guest logic.
 - Use public services for ClaimBlocks, economy, selections, and protection state.
 - Keep event handlers fast. Do not perform long-running database or network work on the server thread.
