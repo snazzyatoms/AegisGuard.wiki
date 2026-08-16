@@ -2,7 +2,7 @@
 
 This FAQ covers common questions about **AegisGuard** `v1.3.0`.
 
-> **Server Configuration:** AegisGuard is highly configurable. Commands, costs, economy routes, integrations, and optional systems may differ between servers.
+> **Server configuration:** AegisGuard is highly configurable. Commands, costs, economy routes, integrations, and optional systems may differ between servers. Disabled modules do not appear on `/ag menu`.
 
 ---
 
@@ -10,7 +10,7 @@ This FAQ covers common questions about **AegisGuard** `v1.3.0`.
 
 **Yes.** AegisGuard `v1.3.0` declares Folia support and detects Folia at startup.
 
-On Folia, AegisGuard uses compatible global-region, entity-region, and asynchronous scheduling paths where appropriate. On standard servers, it uses the normal Bukkit scheduler path.
+On Folia, AegisGuard uses compatible global-region, entity-region, and asynchronous scheduling paths where appropriate (including the optional Arena scheduler). On standard servers, it uses the normal Bukkit scheduler path.
 
 AegisGuard is designed for modern Paper-compatible servers and also includes a standard Bukkit or Spigot execution path. Always test a new plugin version on a staging server before deploying it to a large live network.
 
@@ -34,21 +34,29 @@ Legacy Minecraft versions, including `1.8` through `1.12`, are not supported. Se
 
 **Yes.** Existing 1.2.7 claims, configs, and plot data remain valid.
 
-On startup, AegisGuard migrates configuration schema safely when needed and adds new systems with safe defaults. Back up `plugins/AegisGuard/` and any SQL database before updating, then verify claims after the first boot.
+Swap the JAR, start the server, and config plus language merge run on enable. Confirm with `/agadmin transition` (aliases `upgrade`, `v130`). `/agadmin doctor` is optional — use it only if something looks wrong.
+
+Do **not** use Bukkit `/reload`. Use `/agadmin reload` for supported config and language reloads.
+
+A copy of `plugins/AegisGuard/` is recommended. It is not required to keep claims. The plugin also writes its own config backup when schema migration runs.
 
 New 1.3.0 systems such as Guest Passes, Emergency Lockdown, Realm Profiles, Routes, and Alliance Access do not wipe ownership, money, rentals, or permanent roles.
 
 ---
 
-## Can I disable economy features?
+## Can I disable economy features or other modules?
 
-**Yes.** Economy behavior is controlled by the server configuration.
+**Yes.** Optional systems live under `modules:` in `config.yml` and ship **on**, except **wilderness revert**, which ships **off**.
+
+Turn a module off and reload or restart. That icon leaves the player menu. Claiming, plot protection, roles, settings, the guidebook, and core staff tools stay available.
 
 AegisGuard can route supported costs through Vault, ClaimBlocks, or configured fallbacks. If Vault is unavailable or disabled, AegisGuard can fall back to ClaimBlocks for systems that support that route.
 
-To run a free-claim server, configure claim and related costs appropriately and disable recurring upkeep if it is not wanted.
+To run a protection-only or free-claim server, turn off unused modules and review claim costs and upkeep together.
 
-> Disabling Vault alone does not automatically make every AegisGuard action free. Review the configured currency routes, ClaimBlock settings, claim costs, and upkeep settings together.
+> Disabling Vault alone does not automatically make every AegisGuard action free. Review `modules:`, currency routes, ClaimBlock settings, claim costs, and upkeep together.
+
+Third-party hooks (Dynmap, Discord, protection-compat) stay **off** until you enable them.
 
 ---
 
@@ -73,7 +81,7 @@ Use the server-zone workflow:
 3. Left-click the opposite corner.
 4. Run `/agadmin claim` to create the server zone.
 
-This creates a staff-owned **server zone**, not a personal player claim.
+This creates a staff-owned **server zone**, not a personal player claim. Wand-create and convert-to-server share one Steward pipeline.
 
 Recommended permissions:
 
@@ -83,7 +91,7 @@ Recommended permissions:
 
 Use `/agadmin menu` to access available administrative controls for server-owned areas, including Route Editor and Audit Ledger tools where permitted.
 
-> The older conversion flow should not be used as the primary `v1.3.0` setup method. Use the Sentinel's Scepter server-zone workflow instead.
+> Prefer the Sentinel's Scepter workflow for new server zones. `/agadmin convert` can still convert an existing player plot into a server zone when you need that path.
 
 ---
 
@@ -107,6 +115,8 @@ The subplot appears in the **Zone Manager**, where server-supported rental, room
 ```text
 /ag zone
 ```
+
+**My Rentals** and **My Tenants** gather contracts and renters when those modules are on.
 
 This system is suitable for apartments, hotels, market stalls, storage rooms, and other managed spaces.
 
@@ -155,12 +165,30 @@ Alliance Access is separate from **Group Claims**. Groups share ownership and tr
 
 ---
 
+## Where is Claim Status?
+
+**Claim Status** is on the Territory row of `/ag menu`. Stand inside a plot to open a snapshot of owner, protections, growth, ClaimBlocks, and access. It is not on Preferences.
+
+---
+
+## How do players change language?
+
+Open **Settings** from `/ag menu` and use **Choose Your Language**. Packs include Modern English, Old English, Mexican Spanish, Argentinian Spanish, Brazilian Portuguese, French, Italian, German, and Polish.
+
+---
+
+## Do snapshots restore builds?
+
+**No.** Claim snapshots store plot records (owner, bounds, flags, members). They do not copy world blocks. Full plot-build backups are planned for a later update. Keep world backups separately.
+
+---
+
 ## My Dynmap markers are not showing. What should I check?
 
 Check the following:
 
 1. Confirm Dynmap is installed and enabled.
-2. Confirm the AegisGuard setting `hooks.dynmap.enabled` is set to `true` in `config.yml`.
+2. Confirm the AegisGuard setting `hooks.dynmap.enabled` is set to `true` in `config.yml`. Map hooks ship **off**.
 3. Restart the server after changing hook settings. Avoid using `/reload` for plugin-hook troubleshooting.
 4. Check the server console for Dynmap hook or configuration messages.
 5. If map tiles themselves are missing or black, run the appropriate Dynmap render command for your server, such as `/dynmap fullrender`.
@@ -171,12 +199,12 @@ Marker styling and sync behavior are configured under `hooks.dynmap`, including 
 
 ## How do I enable Wilderness Revert?
 
-Wilderness Revert is disabled by default and is intended for SQL-backed storage.
+Wilderness Revert ships **off** and is intended for SQL-backed storage. YAML is a no-op. Turning SQL on does not enable it.
 
 To enable it:
 
 1. Configure AegisGuard to use an SQL storage backend.
-2. Set `wilderness_revert.enabled` to `true` in `config.yml`.
+2. Set `modules.wilderness_revert` and `wilderness_revert.enabled` to `true` in `config.yml`.
 3. Configure values such as `revert_after_hours`, `interval_seconds`, and `revert_batch_size` for your server.
 4. Restart the server and check the console for the Wilderness Revert startup message.
 
@@ -220,11 +248,11 @@ It is also available from **Settings** in `/ag menu`. The walkthrough is skippab
 
 Check the following before reporting an issue:
 
-1. Confirm that the feature is enabled in the server configuration.
+1. Confirm that the feature is enabled in `modules:` and the related config section.
 2. Confirm that the player has the required permission.
-3. Confirm that optional dependencies, such as Vault or Dynmap, are installed and enabled when required.
+3. Confirm that optional dependencies, such as Vault or Dynmap, are installed and enabled when required. Hooks default off.
 4. For Routes editing, confirm the staff member has `aegis.admin.routes`.
-5. Restart the server after changing hook or integration settings.
+5. Restart the server after changing hook or integration settings. Do not use Bukkit `/reload`.
 6. Review the server console and `latest.log` for AegisGuard warnings or errors.
 
 If the issue remains, provide the server version, AegisGuard version, relevant configuration section, permissions, and the applicable console error when contacting support.
