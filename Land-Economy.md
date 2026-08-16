@@ -4,9 +4,10 @@ In **AegisGuard** `v1.3.0`, land is more than protected space. Depending on serv
 
 The AegisGuard land economy can include:
 
-- ClaimBlocks.
+- ClaimBlocks (including gifts and exchange).
 - Upkeep and tax-style systems.
 - Direct market sales.
+- Adjacent claim merge.
 - Auctions.
 - Subplots and rentals.
 - Group treasuries.
@@ -14,7 +15,7 @@ The AegisGuard land economy can include:
 - Local Market access.
 - Optional route-completion rewards where enabled.
 
-> **Server Configuration:** Economy features, costs, limits, permissions, and currencies are controlled by the server owner. Not every system is enabled on every server.
+> **Server configuration:** Economy features, costs, limits, permissions, and currencies are controlled by the server owner. Not every system is enabled on every server. If an economy icon is missing from `/ag menu`, that module is turned off.
 
 > **Upgrade note:** Existing 1.2.7 economy data and configuration remain valid in 1.3.0. New systems such as Guest Passes, Lockdown, Realm Profiles, Routes, and Alliance Access do not take ownership of plots, treasuries, rentals, or market listings.
 
@@ -27,7 +28,7 @@ AegisGuard supports flexible land-economy setups. A server may use one or more o
 | Economy Model | Typical Uses |
 | :--- | :--- |
 | **Vault Money** | Claiming, expansion, markets, upkeep, optional route rewards, and other configured land costs. |
-| **ClaimBlocks** | Land progression, claim costs, exchanges, TradeStalls, and related systems. |
+| **ClaimBlocks** | Land progression, claim costs, exchanges, gifts, TradeStalls, and related systems. |
 | **Group Treasury** | Shared group claims, cooperative growth, and group-funded expenses. |
 | **TradeStalls** | Player storefronts using server money or ClaimBlocks where supported. |
 
@@ -45,6 +46,7 @@ They may be used for:
 - Paying configured land costs.
 - Progressing through server-configured growth systems.
 - Buying and selling through the ClaimBlocks Exchange.
+- Gifting unused blocks to another player.
 - Acting as a TradeStall currency on supported servers.
 - Receiving optional route-completion rewards when the server enables them.
 
@@ -56,6 +58,7 @@ They may be used for:
 /ag blocks buy <amount>
 /ag blocks sell <amount>
 /ag blocks earnings <on|off|status>
+/ag giftblocks
 ```
 
 ### ClaimBlocks Notes
@@ -63,13 +66,14 @@ They may be used for:
 - Some servers allow ClaimBlocks to be earned over time while playing.
 - Some servers allow players to opt out of passive earnings.
 - Servers can configure exchange cooldowns, sell locks, daily or hourly limits, and buy or sell permissions.
+- Gift limits and permissions are server-controlled (`/ag giftblocks` or Gift ClaimBlocks on the menu).
 - Use `/ag ledger` to review ClaimBlock transaction history.
 
 ---
 
 ## Upkeep and Taxes
 
-Servers can enable **upkeep** to help keep land active and reduce abandoned claims.
+Servers can enable **upkeep** to help keep land active and reduce abandoned claims. Upkeep ships **on** in the 1.3.0 module switchboard; owners can still turn it off.
 
 ### How Upkeep Works
 
@@ -108,6 +112,8 @@ When configured by the server, auctioned land may include:
 - Abandoned plots.
 - Staff-managed land rotation.
 
+If Auctions are turned off, that icon is not on the menu.
+
 ---
 
 ## Marketplace
@@ -128,6 +134,16 @@ AegisGuard supports direct land sales through the marketplace.
 ```text
 /ag unsell
 ```
+
+### Merge Adjacent Claims
+
+When claim merge is enabled:
+
+```text
+/ag merge
+```
+
+This combines adjacent owned claims into one larger plot. Staff can also merge eligible server zones.
 
 ### Browse Available Plots
 
@@ -157,6 +173,7 @@ Depending on the plot and server configuration, Local Market features may includ
 - Rentable rooms or stalls.
 - TradeStalls.
 - Plot-level market browsing.
+- **My Rentals** and **My Tenants** hubs.
 - External market-plugin bridges.
 
 If the current plot qualifies for Local Market features, it can offer a more focused shop, rental, and visitor experience than the global market alone.
@@ -229,6 +246,8 @@ Subplots can support landlord-style gameplay and community development:
 - Create merchant areas.
 - Manage hotel-style spaces.
 - Collect rent where enabled.
+- Use **My Rentals** to renew, extend, or cancel your contracts.
+- Use **My Tenants** to review renters on plots you manage.
 - Use managed areas for Local Market activity.
 
 > Temporary **Guest Passes** can help contractors or event helpers work on a plot without becoming permanent tenants or trusted members. Guest Passes never transfer ownership or rental contracts.
@@ -281,7 +300,7 @@ Frontier Expansion gives land growth a distinct progression identity while retai
 
 ### Expansion Horizons
 
-Some server menus may reference **Expansion Horizons**. This is a future-facing interface concept for broader territory-progression ideas beyond the currently available Frontier Expansion system.
+After Plot Ascension Level 30, **Expansion Horizons** continues territory progression with Renown, named ranks, bound Sigils, controlled radius growth, and advanced plot abilities. Overlap checks, world limits, snapshots, and ownership validation still apply. If leveling or expansions are turned off, those menu entries are hidden.
 
 ---
 
