@@ -4,7 +4,7 @@ Welcome to **AegisGuard** `v1.3.0`.
 
 This handbook explains how to claim land, manage access, grow your territory, use travel and economy features, and protect your community.
 
-> **Server Configuration:** AegisGuard features can be enabled, disabled, or customized by the server owner. If a command, menu option, or feature is unavailable, contact the server staff.
+> **Server configuration:** AegisGuard features can be enabled, disabled, or customized by the server owner. If a command, menu option, or feature is unavailable, it may be turned off on this server — contact staff. Disabled modules do not appear on the AegisGuard menu.
 
 ---
 
@@ -17,10 +17,12 @@ This handbook explains how to claim land, manage access, grow your territory, us
 5. Run `/ag menu` to manage claim settings, roles, and permissions.
 6. Run `/ag setspawn` to set your claim home point.
 
+New plots are fully protected when created.
+
 Optional first steps after claiming:
 
-- Open **Settings** to tune greetings, notifications, and sounds.
-- Use **Realm Profile** to set your plot’s public name, category, greeting, and noticeboard.
+- Open **Settings** to choose a language and tune greetings, notifications, and sounds.
+- Use **Realm Profile** to set your plot's public name, category, greeting, and noticeboard.
 - Use **Guest Passes** for short-term helpers without permanent trust.
 - Replay the first-claim walkthrough any time with `/ag guide`.
 
@@ -45,7 +47,7 @@ If your server enables the first-claim walkthrough, AegisGuard may offer a short
 
 ## Managing Your Claim
 
-Run `/ag menu` while inside your claim to open the AegisGuard management menu.
+Run `/ag menu` while inside your claim to open the AegisGuard management menu. The framed dashboard stays the same on every server; optional icons only appear when that module is on.
 
 ### Claim Settings
 
@@ -61,6 +63,10 @@ Use **Claim Settings** to control how players and world mechanics interact with 
 | **Safe Zone** | Apply additional visitor-safety rules to the claim. |
 
 > Some advanced settings, including flight-related controls, may require progression, permissions, or staff access.
+
+### Claim Status
+
+**Claim Status** on the Territory row is a snapshot of the plot you are standing in: owner, protections, growth, ClaimBlocks, and access. Stand inside a plot to open it.
 
 ### Roles and Members
 
@@ -90,7 +96,7 @@ Guest Passes expire automatically, even after a server restart, and never overwr
 
 ### Realm Profile and Noticeboard
 
-Use **Realm Profile** to manage your claim’s public identity:
+Use **Realm Profile** to manage your claim's public identity:
 
 - Plot name and category
 - Greeting / welcome presentation
@@ -178,6 +184,8 @@ The Zone Manager can be used to manage existing subplots and may support:
 - Room-specific permissions and interaction settings.
 - Shared base sections and community spaces.
 
+**My Rentals** and **My Tenants** (when those modules are on) gather your contracts and renters in one place from the economy row or Local Market.
+
 Available zone features depend on the server configuration.
 
 ---
@@ -229,7 +237,7 @@ Use the **Expansion** menu to review and apply for available growth options:
 - View costs and expansion requirements.
 - Track pending expansion requests.
 
-Expansion limits, requirements, and costs are configured by the server.
+Expansion limits, requirements, and costs are configured by the server. If Expansion is turned off, that icon is not on the menu.
 
 ---
 
@@ -280,6 +288,7 @@ Routes are discovery-focused. They do not change claim boundaries, and optional 
 | :--- | :--- |
 | `/ag sell <price>` | List your active claim for sale. |
 | `/ag unsell` | Remove your claim listing from the market. |
+| `/ag merge` | Combine adjacent owned claims when the server allows it. |
 
 ### TradeStalls
 
@@ -302,9 +311,14 @@ ClaimBlocks can be used for land expansion, claim upgrades, and economic trading
 | `/ag blocks buy <amount>` | Purchase additional ClaimBlocks. |
 | `/ag blocks sell <amount>` | Sell unused ClaimBlocks. |
 | `/ag blocks earnings <on, off, or status>` | Manage passive earning tracking. |
+| `/ag giftblocks` | Gift available ClaimBlocks to another player. |
 | `/ag ledger` | Review your ClaimBlock transaction history. |
 
 Some servers may also allow ClaimBlocks to be earned through playtime or other configured activities.
+
+### Arenas
+
+If the Arena module is on, `/ag arena` (or **Arenas** on the Explore row) lets you join cooperative dungeon runs and parties. If it is off, that icon is not on the menu.
 
 ---
 
@@ -321,7 +335,7 @@ Use these tools to manage unwanted visitors and secure your territory.
 | **Emergency Lockdown** | Quickly restrict sensitive actions during an incident. |
 | **Alliance Access** | Share limited ally permissions only where you opt in. |
 
-> **Best Practice:** Combine moderation commands with **Roles**, **Claim Settings**, **Guest Passes**, and **Lockdown** through `/ag menu` to control entry, combat, and interaction rules over the long term.
+> **Best practice:** Combine moderation commands with **Roles**, **Claim Settings**, **Guest Passes**, and **Lockdown** through `/ag menu` to control entry, combat, and interaction rules over the long term.
 
 When an action is blocked, AegisGuard often explains the next step — for example, asking for a Guest Pass, waiting for lockdown to end, or requesting trust from the owner.
 
@@ -331,6 +345,7 @@ When an action is blocked, AegisGuard often explains the next step — for examp
 
 Open **Settings** from `/ag menu` to manage personal preferences such as:
 
+- Language (Choose Your Language lists every installed pack)
 - Greetings and notifications
 - Sound feedback
 - Repeat notification behavior
@@ -365,6 +380,8 @@ The guide contains step-by-step information for AegisGuard systems, including:
 - Economy and ClaimBlocks.
 - Markets and TradeStalls.
 - Security and moderation.
+
+Guide chapters for optional systems are hidden when those modules are off.
 
 ---
 
