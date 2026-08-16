@@ -25,7 +25,7 @@ Confirm that the server meets these requirements before installing.
 Download the latest stable AegisGuard **1.3.0** release from an official source:
 
 - [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.3.0) — Recommended
-- [SpigotMC](#)
+- [SpigotMC](https://www.spigotmc.org/resources/aegisguard-modern-land-protection-economy.130333/)
 
 Use the main plugin jar from the release assets: `AegisGuard-1.3.0.jar`. Do **not** install `AegisGuard-1.3.0-api.jar` or `AegisGuard-1.3.0-dev-api.jar` as the server plugin. Those are compile-time files for developers.
 
