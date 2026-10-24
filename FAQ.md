@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-This FAQ covers common questions about **AegisGuard** `v1.3.5`.
+This FAQ covers common questions about **AegisGuard** `v1.4.0`, the current public release.
 
 > **Server configuration:** AegisGuard is highly configurable. Commands, costs, economy routes, integrations, and optional systems may differ between servers. Disabled modules do not appear on `/ag menu`.
 
@@ -8,7 +8,7 @@ This FAQ covers common questions about **AegisGuard** `v1.3.5`.
 
 ## Is AegisGuard compatible with Folia?
 
-**Yes.** AegisGuard `v1.3.5` declares Folia support and detects Folia at startup.
+**Yes.** AegisGuard `v1.4.0` declares Folia support and detects Folia at startup.
 
 On Folia, AegisGuard uses compatible global-region, entity-region, and asynchronous scheduling paths where appropriate (including the optional Arena scheduler). On standard servers, it uses the normal Bukkit scheduler path.
 
@@ -18,7 +18,7 @@ AegisGuard is designed for modern Paper-compatible servers and also includes a s
 
 ## Which Minecraft and Java versions are supported?
 
-AegisGuard `v1.3.5` targets the modern Minecraft server ecosystem.
+AegisGuard `v1.4.0` targets the modern Minecraft server ecosystem.
 
 | Requirement | Supported Target |
 | :--- | :--- |
@@ -26,21 +26,21 @@ AegisGuard `v1.3.5` targets the modern Minecraft server ecosystem.
 | Java | **Java `21` or newer** |
 | Server Software | Paper and Folia are recommended; a standard Bukkit or Spigot path is also included. |
 
-Legacy Minecraft versions, including `1.8` through `1.12`, are not supported. Servers still on Java 17 must upgrade the JVM before running 1.3.5.
+Legacy Minecraft versions, including `1.8` through `1.12`, are not supported. Servers still on Java 17 must upgrade the JVM before running 1.4.0.
 
 ---
 
-## Can I update from 1.2.7 or 1.3.0 to 1.3.5 without losing claims?
+## Can I update from 1.2.7, 1.3.0, or 1.3.5 to 1.4.0 without losing claims?
 
-**Yes.** Existing 1.2.7 and 1.3.0 claims, configs, and plot data remain valid.
+**Yes.** Existing 1.2.7, 1.3.0, and 1.3.5 claims, configs, and plot data remain valid.
 
-Swap the JAR, start the server, and config plus language merge run on enable. Confirm with `/agadmin transition` (aliases `upgrade`, `v130`). `/agadmin doctor` is optional — use it only if something looks wrong.
+Swap the JAR to `AegisGuard-1.4.0.jar`, start the server, and config plus language merge run on enable (`config_schema` `1294` → `1316`). Confirm with `/agadmin transition` (aliases `upgrade`, `v130`, `v140`). `/agadmin doctor` is optional — use it only if something looks wrong.
 
 Do **not** use Bukkit `/reload`. Use `/agadmin reload` for supported config and language reloads.
 
 A copy of `plugins/AegisGuard/` is recommended. It is not required to keep claims. The plugin also writes its own config backup when schema migration runs.
 
-1.3.0 systems such as Guest Passes, Emergency Lockdown, Realm Profiles, Routes, and Alliance Access remain. 1.3.5 adds Teleport Beacons and the soak fixes below. None of these wipe ownership, money, rentals, or permanent roles.
+1.3.0 systems such as Guest Passes, Emergency Lockdown, Realm Profiles, Routes, and Alliance Access remain. 1.3.5 adds Teleport Beacons. 1.4.0 adds the Travel Atlas tabs, Quick-Claim, restore-safe roles, Guardian Succession, Caravans, Gatherings, Arena Dungeons, plot chat frequencies, cross-server travel, the ClaimBlocks exchange, and optional server-plot Keep Health / Keep Hunger. None of these wipe ownership, money, rentals, or permanent roles.
 
 ---
 
@@ -62,7 +62,7 @@ Third-party hooks (Dynmap, Discord, protection-compat) stay **off** until you en
 
 ## Can players pay with items, experience, or levels instead of money?
 
-AegisGuard `v1.3.5` includes currency types for Vault money, ClaimBlocks, experience, levels, and items. The default configuration routes primary player economy features through Vault and can fall back to ClaimBlocks where supported.
+AegisGuard `v1.4.0` includes currency types for Vault money, ClaimBlocks, experience, levels, and items. The default configuration routes primary player economy features through Vault and can fall back to ClaimBlocks where supported.
 
 The configuration also includes item-cost settings, such as a material and amount. Before enabling an item, experience, or level-based payment flow on a live server, test the configured feature on a staging server to confirm that it is wired into the intended action.
 
@@ -80,7 +80,23 @@ Teleport Beacons are linked pads players place on claims they manage.
 /ag beacon
 ```
 
-Stand next to a pad, confirm, and you land only at the paired pad. Visit, market, and auction travel can require a public arrival beacon when the server turns that on. Server owners choose the fee policy in `teleport_beacons.charges`: mixed free and paid pads (`owner_choice`), a server-wide fee (`always`), or no charges (`off`). Optional maintenance fees can pay the plot owner. `/ag home` stays personal plot spawn. Pads survive claim merges and unbind when a plot is deleted.
+Stand next to a pad, confirm, and you land only at the paired pad. Visit, market, and auction travel can require a public arrival beacon when the plot manager chooses beacon arrival (see below). Server owners choose the fee policy in `teleport_beacons.charges`: mixed free and paid pads (`owner_choice`), a server-wide fee (`always`), or no charges (`off`). Optional maintenance fees can pay the plot owner. `/ag home` stays personal plot spawn. Pads survive claim merges and unbind when a plot is deleted.
+
+In `1.4.0`, one block holds at most one pad (startup de-duplicates pads by world/x/y/z and unbinds extras), links stay one directed A→B, and the stand prompt is configurable with `teleport_beacons.prompt_cooldown_seconds` (default `7`) instead of a hard-coded 2.5s delay.
+
+---
+
+## How do I choose whether visitors arrive at spawn or a beacon pad? (1.4.0)
+
+Each plot has an arrival mode you set while managing it:
+
+```text
+/ag arrival classic   Visitors Safe Travel to the plot spawn (default)
+/ag arrival beacon    Visitors must land on a public arrival pad
+/ag arrival           Show the current mode
+```
+
+**Classic** plots behave like 1.3.0 and Safe Travel visitors to the plot spawn, even when pads exist. **Beacon** plots require a public arrival pad; if none is available, the visit/market/auction trip fails closed (`beacon_no_public_arrival`) instead of silently dropping the visitor at spawn. Every existing plot defaults to **classic**, so upgrading to 1.4.0 changes nothing until an owner opts in. Server owners can require pad arrival everywhere with `teleport_beacons.force_public_arrival: true`.
 
 ---
 
@@ -88,7 +104,20 @@ Stand next to a pad, confirm, and you land only at the paired pad. Visit, market
 
 Those tokens are language placeholders (sometimes called macros). AegisGuard replaces them with real values such as a plot name or a minimum size.
 
-In `1.3.0`, substitution sometimes ran only on English fallbacks. In `1.3.5`, `{KEY}` replacement also runs on strings loaded from `lang/`. If you still see a leftover token after updating, confirm the language pack was merged on enable and that you are on `AegisGuard-1.3.5.jar`.
+In `1.3.0`, substitution sometimes ran only on English fallbacks. In `1.3.5` and `1.4.0`, `{KEY}` replacement also runs on strings loaded from `lang/`. If you still see a leftover token after updating, confirm the language pack was merged on enable.
+
+---
+
+## Can I add my own language?
+
+**Yes.** The nine shipped packs are not a closed list.
+
+1. Copy `plugins/AegisGuard/lang/modern_english/` to `plugins/AegisGuard/lang/my_lang/`.
+2. Translate the **values**. Keep every key name and every `{PLACEHOLDER}` token.
+3. Add `my_lang` to `localization.available_languages` in `config.yml`.
+4. Run `/agadmin reload` or use Refresh Language Packs.
+
+For a few server-wide string changes, edit `plugins/AegisGuard/lang/overrides.yml` instead — that file beats every pack. Language sync on enable **adds missing keys** from the JAR and never overwrites a value you already set, so custom translations do not snap back to hardcoded English. Java fallbacks are last resort only, when the key is absent from overrides, your pack, related packs, and the fallback language.
 
 ---
 
@@ -141,6 +170,58 @@ Recommended permissions:
 Use `/agadmin menu` to access available administrative controls for server-owned areas, including Route Editor and Audit Ledger tools where permitted.
 
 > Prefer the Sentinel's Scepter workflow for new server zones. `/agadmin convert` can still convert an existing player plot into a server zone when you need that path.
+
+---
+
+## Can spawn stop health and hunger drain?
+
+**Yes, per server plot, and only if staff turn it on.**
+
+Open Claim Settings on that server/spawn plot and use Safety → **Keep Health**, **Keep Hunger**, **Keep XP**, and **Keep Inventory**. Players inside then do not lose hearts or food. Deaths there can keep levels and items. Eating can still fill hunger. Void and `/kill` still apply.
+
+This is opt-in and **off by default**. Personal player claims cannot use it. There is **no hub-flight Safety toggle**. Flight unlocks at Ascension / Horizon level 30, or staff can fly / grant `/agadmin skill fly`.
+
+`protections.keep_*` keys in `config.yml` only seed **new** server claims; existing spawn plots stay unchanged until someone toggles the plot.
+
+Staff with `aegis.serverzone.manage` or the Steward role on that plot can change the toggles. Safe Zone remains admin-only.
+
+---
+
+## Can a house or arena lobby keep chat private?
+
+**Yes. Use Hearth, not door detection.**
+
+Turn on **Hearth** in Claim Settings → Safety (player plots and server plots). Public chat then stays in the room you are standing in:
+
+- A 3D subplot (`/ag subplot`) is a room — the house, the pit, the waiting lobby.
+- The rest of that plot is one open-air room.
+- People outside cannot hear inside, and the room cannot hear the street.
+
+That is how a closed house and an arena safe-zone stay quiet. We do not scan doors, trapdoors, or windows — those break on slabs, glass, and Folia. Mark the room with the wand, then close Hearth.
+
+Staff with `aegis.admin.hearth` still hear every room and are not muffled when they speak. Opt-in Aegis radios still exist beside Hearth: plot Frequency (`/ag chat`), alliance radio (`/ag chat alliance`), and staff chat (`/ag staff`). Tuning one of those pulls you off public chat, so Hearth never sees that message. Hearth starts **off**.
+
+Vanilla Minecraft has **no voice chat**. Hearth and the Aegis radios scope the built-in `T` text chat. If the Simple Voice Chat plugin (`voicechat`) is installed, Hearth rooms also become isolated voice groups. AegisGuard does not ship a microphone client.
+
+---
+
+## Can an alliance talk without using public chat?
+
+**Yes. Use `/ag chat alliance`.**
+
+That is an opt-in Aegis radio, separate from plot Frequency and from Hearth. Every online alliance member hears the send. The leader can name the radio with `/ag chat alliance name <title>`. `/ag chat off` returns you to public chat (then Hearth, if it is on). Permission `aegis.chat.alliance` is included in `aegis.user`. Servers with another chat plugin can set `alliance_chat.enabled: false`.
+
+Staff use `/ag staff` (or `/agadmin staffchat`) with `aegis.admin.staffchat`. Bedrock players use the same commands.
+
+---
+
+## Does Minecraft have voice chat?
+
+**No. Vanilla multiplayer is text-only.**
+
+The `T` key is the game’s chat. There is no microphone in unmodified Minecraft. When a private server “has voice,” players installed a **client mod** and the host installed the matching **server plugin** — usually Simple Voice Chat, sometimes Plasmo Voice. Discord is the other common path and lives outside the game.
+
+AegisGuard cannot add voice by itself. Paper never receives microphone audio, and vanilla clients have no voice protocol. If you already run Simple Voice Chat, AegisGuard hooks it: Hearth rooms become isolated SVC groups (`hearth.voicechat`, default on). Player-made groups are left alone unless `hearth.voicechat_override_player_groups` is true. There is no Aegis microphone client.
 
 ---
 
@@ -257,7 +338,7 @@ To enable it:
 3. Configure values such as `revert_after_hours`, `interval_seconds`, and `revert_batch_size` for your server.
 4. Restart the server and check the console for the Wilderness Revert startup message.
 
-> **Important:** AegisGuard `v1.3.5` skips Wilderness Revert startup when the active storage backend is not SQL. Test the feature carefully on a backup or staging server before enabling it in production.
+> **Important:** AegisGuard `v1.4.0` skips Wilderness Revert startup when the active storage backend is not SQL. Test the feature carefully on a backup or staging server before enabling it in production.
 
 ---
 
@@ -280,6 +361,14 @@ Inventory changes may occur only when a configured system intentionally gives, c
 Back up the server before major updates, migrations, or significant configuration changes.
 
 ---
+
+## How do Arena Dungeons work?
+
+`/ag arena` opens the arena browser when the module is on. Browse open runs, join one solo or with a party, wait in the staging area, and launch together. Runs play out as PvE waves, boss finales, or opt-in PvP — and when the run ends (win, wipe, or leave), you return safely to where you came from. Staff and stewards bind arenas to managed server plots; the bundled `lava_dungeon` preset works out of the box.
+
+## Can I play across a BungeeCord network?
+
+**Yes**, when the server enables networking. `/ag hub` and `/ag lobby` take you to the network hub, `/ag servers` opens the cross-server selector, and remote arenas appear in the arena browser — join one and you're sent home when the run ends.
 
 ## Where can players replay the first-claim walkthrough?
 
