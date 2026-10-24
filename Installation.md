@@ -2,7 +2,7 @@
 
 AegisGuard is designed for a straightforward installation on single servers and larger Paper or Folia networks.
 
-**AegisGuard 1.3.5** installs the same way as previous releases. Existing 1.2.7 and 1.3.0 claims, configs, and plot data remain valid and are migrated automatically on first startup.
+**AegisGuard 1.4.0** is the current public release. Existing 1.2.7 and 1.3.x claims, configs, and plot data remain valid and are migrated automatically on first startup. Download from the [1.4.0 GitHub Release](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.4.0).
 
 ## Requirements
 
@@ -10,11 +10,11 @@ Confirm that the server meets these requirements before installing.
 
 | Requirement | Supported Version / Software |
 | :--- | :--- |
-| Java | **Java 21** or newer (required for AegisGuard 1.3.5) |
+| Java | **Java 21** or newer (required for AegisGuard 1.4.0) |
 | Server Software | Paper, Purpur, Pufferfish, or Folia (Spigot-compatible forks supported) |
 | Minecraft | `1.20`+ through current supported releases |
 
-> **Note:** Minecraft versions `1.8` through `1.12` are not supported because of legacy API limitations. Servers still on Java 17 must upgrade the JVM before running 1.3.5.
+> **Note:** Minecraft versions `1.8` through `1.12` are not supported because of legacy API limitations. Servers still on Java 17 must upgrade the JVM before running 1.4.0.
 
 ---
 
@@ -22,17 +22,14 @@ Confirm that the server meets these requirements before installing.
 
 ### 1. Download
 
-Download the latest stable AegisGuard **1.3.5** release from an official source:
+Download `AegisGuard-1.4.0.jar` from the [1.4.0 GitHub Release](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.4.0), or build it from the `V1.4.0` branch (`aegisguard-modern` produces `AegisGuard-1.4.0.jar`).
 
-- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.3.5) — Recommended
-- SpigotMC — paste your resource URL here when the 1.3.5 listing is live
-
-Use the main plugin jar from the release assets: `AegisGuard-1.3.5.jar`. Do **not** install `AegisGuard-1.3.5-api.jar` or `AegisGuard-1.3.5-dev-api.jar` as the server plugin. Those are compile-time files for developers.
+Use the main plugin jar: `AegisGuard-1.4.0.jar`. Do **not** install `AegisGuard-1.4.0-api.jar` or `AegisGuard-1.4.0-dev-api.jar` as the server plugin. Those are compile-time files for developers.
 
 ### 2. Add the Plugin
 
 1. Stop the server completely with the `stop` command.
-2. Place `AegisGuard-1.3.5.jar` in the server's `plugins` folder.
+2. Place `AegisGuard-1.4.0.jar` in the server's `plugins` folder.
 3. Start the server.
 
 On first launch, AegisGuard creates its data folder and writes default configuration files. Configuration schema upgrades are applied automatically when needed. Optional systems ship **on** except **wilderness revert**, which ships **off**. Third-party hooks stay off until you opt in.
@@ -59,34 +56,40 @@ AegisGuard works without dependencies. Install the following plugins to enable a
 | [LuckPerms](https://luckperms.net/) | Permission and group management. |
 | WorldEdit or FastAsyncWorldEdit | Optional staff plot-build backups (`snapshots.build_backup`, default **off**). Folia requires FAWE by default. |
 | Floodgate and/or Geyser-Spigot | Optional. When present, AegisGuard detects Bedrock clients so chest GUIs use left-click and sneak-left (`gui.bedrock.detect`, default on). |
+| [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) | Optional. When the `voicechat` plugin is present, Hearth rooms become isolated voice groups. AegisGuard still starts without it. |
 
 ---
 
-## Updating from 1.2.7 or 1.3.0 to 1.3.5
+## Updating from 1.2.7, 1.3.0, or 1.3.5 to 1.4.0
 
 Use this process when updating AegisGuard:
 
 1. Stop the server completely.
 2. Confirm the host is running **Java 21+**.
 3. Remove the previous AegisGuard jar from the `plugins` folder.
-4. Add `AegisGuard-1.3.5.jar`.
-5. Start the server. Config and language merge run on enable. Existing plots load as-is.
-6. Confirm the upgrade with `/agadmin transition` (aliases `/agadmin upgrade`, `/agadmin v130`).
+4. Add `AegisGuard-1.4.0.jar`.
+5. Start the server. Config and language merge run on enable. Existing plots load as-is and stay on classic arrival.
+6. Confirm the upgrade with `/agadmin transition` (aliases `/agadmin upgrade`, `/agadmin v130`, `/agadmin v140`).
 7. Run `/agadmin doctor` only if something looks wrong.
 
 A copy of `plugins/AegisGuard/` (and world data) is recommended. It is **not** required to keep claims. The plugin also writes its own config backup when schema migration runs.
 
-> **Your data is preserved.** Updating does not remove `config.yml`, language files, or existing plot data stored in YAML or a configured SQL database. 1.3.5 may add `plot-backups/` schematic files when that feature is enabled and will bump `config_schema` safely with a backup when migration runs.
+> **Your data is preserved.** Updating does not remove `config.yml`, language files, or existing plot data stored in YAML or a configured SQL database. 1.4.0 bumps `config_schema` from `1294` to `1316`, auto-merging new keys with a backup when migration runs.
 
 After updating, verify:
 
-- `/agadmin transition` reports that you are on the current schema
+- `/agadmin transition` reports that you are on the current schema (`1316`)
 - `/ag menu` opens normally
-- Existing claims still protect correctly
+- Existing claims still protect correctly (and remain on classic arrival)
 - Optional new features appear with safe defaults (Guest Passes, Lockdown, Realm Profile, Routes, Alliance Access, Teleport Beacons)
 - Modules you turned off in `modules:` do not appear on the player menu
 - Plot-build backups stay **off** until you set `snapshots.build_backup.enabled` and install WorldEdit or FAWE
-- `/ag beacon` opens the pad manager on a plot you can manage
+- `/ag beacon` opens the Travel Atlas My Beacons tab on a plot you can manage
+- `/ag arrival` reports the plot's arrival mode and `/ag arrival beacon` requires a public pad
+- `/ag quickclaim` and `/ag caravan` open when those modules are on
+- Server-plot Claim Settings → Safety can toggle Keep Health / Hunger / XP / Inventory (all start off)
+- Optional Simple Voice Chat (`voicechat`) is a softdepend — Hearth rooms become isolated voice groups when that plugin is present
+- `/agadmin season` and `/agadmin skill fly` are available to staff
 - Translated menus show real names and numbers instead of leftover `{KEY}` tokens
 
 ---
@@ -94,7 +97,7 @@ After updating, verify:
 ## Fresh Install Checklist
 
 - [ ] Java 21+ is installed on the host
-- [ ] AegisGuard 1.3.5 jar is in `plugins/`
+- [ ] AegisGuard 1.4.0 jar is in `plugins/`
 - [ ] Server starts without AegisGuard errors
 - [ ] `/ag wand` and `/ag claim` work for a test player
 - [ ] `/ag menu` opens the Guardian Codex
@@ -105,7 +108,7 @@ After updating, verify:
 
 ## Support
 
-- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.3.5)
+- [GitHub Releases](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.4.0)
 - [GitHub Issues](https://github.com/snazzyatoms/AegisGuard/issues)
 - [Support Discord](https://discord.gg/nHwdhKzeKR)
 
