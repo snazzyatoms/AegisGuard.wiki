@@ -1,13 +1,13 @@
 # Permissions and Commands
 
-This reference lists the main commands and recommended permissions for **AegisGuard** `v1.3.5`.
+This reference lists the main commands and recommended permissions for **AegisGuard** `v1.4.0`.
 
 > **Important notes**
 >
 > - **Claim Status** stays on the Territory row of `/ag menu`. It is a plot snapshot (owner, protections, growth, access), not a separate primary flow.
-> - **Biome Studio** is not part of the active plugin flow.
+> - `/ag biome` opens the per-plot biome picker over the server's allowed list (optional Vault fee).
 > - **Frontier Expansion** is AegisGuard's current presentation for land expansion. It remains the plot-expansion system, presented through a more distinct identity and GUI flow.
-> - Many 1.3.5 features are available through `/ag menu` as well as commands: Guest Passes, Emergency Lockdown, Realm Profile, Routes, Alliance Access, Teleport Beacons, and the first-claim walkthrough.
+> - Many 1.4.0 features are available through `/ag menu` as well as commands: Guest Passes, Emergency Lockdown, Realm Profile, Routes, Alliance Access, Teleport Beacons, Travel Atlas, Aegis Frequency, alliance radio, staff chat, Visual Presence, Quick-Claim, Stewardship, Caravans, and the first-claim walkthrough.
 > - If a menu icon is missing, that module is turned off on this server.
 > - The recommended permission bundles are `aegis.user` for regular players and `aegis.admin` for administrators.
 
@@ -21,15 +21,27 @@ Basic commands for claiming, travel, and personal plot management.
 | :--- | :--- | :--- |
 | `/ag wand` | `aegis.user` | Receive the **Aegis Scepter** for normal claim selection. |
 | `/ag claim` | `aegis.user` | Claim the selected area as a personal plot. |
+| `/ag quickclaim [radius]` | `aegis.user` | Claim a square around you using the same validation as `/ag claim`. Alias `/ag qc`. |
 | `/ag unclaim` | `aegis.user` | Remove the plot you are standing in. |
 | `/ag menu` | `aegis.user` | Open the main AegisGuard menu / Guardian Codex. |
 | `/ag help` | `aegis.user` | View the command and help summary. |
 | `/ag cost` | `aegis.user` | Preview a claim cost before confirming. |
-| `/ag resize <direction> <amount>` | `aegis.user` | Expand or shrink a plot. Directions are `north`, `south`, `east`, or `west`. |
 | `/ag setspawn` | `aegis.user` | Set a plot home point. |
 | `/ag home` | `aegis.user` | Teleport to a plot home point. |
-| `/ag visit` | `aegis.user` | Open the Travel menu. |
-| `/ag beacon` | `aegis.beacon` | Open the Teleport Beacon manager on a claim you manage. Included in `aegis.user`. |
+| `/ag visit` | `aegis.user` | Open the Travel Atlas. |
+| `/ag travel` | `aegis.user` | Open the Travel Hub. |
+| `/ag hub` / `/ag lobby` | `aegis.user` | Travel to the network hub on BungeeCord/Velocity servers. |
+| `/ag servers` | `aegis.user` | Open the cross-server selector on networks. |
+| `/ag transfer <player>` | `aegis.user` | Transfer plot ownership to another player. |
+| `/ag settlements` | `aegis.user` | Open your settlements inbox for rental and market payouts. |
+| `/ag gathering` / `/ag openhouse` | `aegis.gathering` | Host or browse open-house gatherings. Included in `aegis.user`. |
+| `/ag biome` | `aegis.user` | Pick a custom biome for the plot you manage. |
+| `/ag consume` | `aegis.user` | Consume your wand item. |
+| `/ag beacon` | `aegis.beacon` | Open the Atlas **My Beacons** tab on a claim you manage. Included in `aegis.user`. |
+| `/ag arrival <classic\|beacon>` | `aegis.user` | Choose how visitors arrive at the plot you manage. Run with no argument to see the current mode. |
+| `/ag heir [player\|clear]` | `aegis.user` | Name or clear the succession heir for the plot you manage. |
+| `/ag succession [assume\|rollback\|menu]` | `aegis.user` | Open Stewardship, assume an inactive owner's plot as heir, or roll back a recent transfer. |
+| `/ag caravan` | `aegis.user` | Open the Atlas Caravans tab; list, dispatch, or cancel trade shipments. |
 | `/ag stuck` | `aegis.user` | Escape to a safer nearby location. |
 | `/ag rename <name>` | `aegis.user` | Set a custom plot name. |
 | `/ag setdesc <text>` | `aegis.user` | Set a plot description. |
@@ -37,6 +49,10 @@ Basic commands for claiming, travel, and personal plot management.
 | `/ag farewell <message>` | `aegis.user` | Set a plot farewell message. Leave the message blank to clear it. |
 | `/ag guide` | `aegis.user` | Open or replay the first-claim walkthrough. |
 | `/ag profile` | `aegis.user` | Open Realm Profile for the current plot. |
+| `/ag chat` | `aegis.chat` | Toggle plot Frequency (opt-in plot-member radio). `/ag chat off` turns off any Aegis channel. |
+| `/ag chat alliance` | `aegis.chat.alliance` | Toggle alliance radio. `/ag chat alliance name <title>` lets the leader name it. |
+| `/ag chat group` | `aegis.chat.group` | Toggle group radio. `/ag chat group name <title>` lets the leader name it. |
+| `/ag staff` | `aegis.admin.staffchat` | Toggle staff chat. Aliases `/ag staffchat`. Bedrock uses the same command. |
 
 ---
 
@@ -74,7 +90,7 @@ AegisGuard separates claim greetings from administrative updates. Players can al
 - Servers using per-player notification mode allow players to manage their own preferences.
 - Servers that force notifications globally may limit player toggles.
 - Settings may also include language, sound preferences, and repeat-notification behavior.
-- Staff may also use `aegis.notify.bypass` and `aegis.notify.others`.
+- Staff may also use `aegis.notify.bypass`.
 
 ---
 
@@ -122,8 +138,18 @@ Linked pads on claims you manage. Travel uses Safe Travel. `/ag home` stays plot
 | Command | Recommended Permission | Description |
 | :--- | :--- | :--- |
 | `/ag beacon` | `aegis.beacon` | Open the pad manager, place pads, link them, and set public-arrival / fee options the server allows. |
+| `/ag arrival <classic\|beacon>` | `aegis.user` | Set how visitors arrive at the plot you manage; run with no argument to report the current mode. |
 
-Visit, market, and auction listings can require a public arrival beacon when that module is on. Fee policy is `teleport_beacons.charges.mode`: `owner_choice`, `always`, or `off`.
+Fee policy is `teleport_beacons.charges.mode`: `owner_choice`, `always`, or `off`.
+
+### Travel Atlas arrival choice (1.4.0)
+
+Each plot manager chooses how their **public listings** (Visit, market jump, and auction visit) let visitors land:
+
+- **classic** — Safe Travel to the plot spawn, even when pads exist (1.3.0 style).
+- **beacon** — visitors must land on a public arrival pad; if none exists the trip fails closed (`beacon_no_public_arrival`) instead of falling back to spawn.
+
+Set the mode with `/ag arrival <classic|beacon>`. Existing plots default to **classic**. A server-wide `teleport_beacons.force_public_arrival: true` requires pad arrival network-wide. `/ag beacon` opens the Atlas **My Beacons** tab. The `config_schema` bumps from `1294` to `1316` on upgrade, with a backup.
 
 ---
 
@@ -160,6 +186,7 @@ Alliances share optional plot permissions. Membership alone grants nothing, and 
 | `/ag alliance disband` | `aegis.user` | Disband the alliance (leader only). |
 | `/ag alliance menu` | `aegis.user` | Open Alliance Access for the current context. |
 | `/ag alliance status` | `aegis.user` | View alliance name, members, and leader. |
+| `/ag chat alliance` | `aegis.chat.alliance` | Toggle the alliance radio. Online members hear sends. Leader may `/ag chat alliance name <title>`. |
 
 Plot owners/managers join a plot to an alliance and enable only the toggles they want:
 
@@ -244,8 +271,9 @@ High-level commands for administrators, owners, and trusted staff.
 | :--- | :--- | :--- |
 | `/agadmin menu` | `aegis.admin` | Open the administrator control panel. |
 | `/agadmin reload` | `aegis.admin` or `aegis.reload` | Reload configuration and language files. |
-| `/agadmin transition` | `aegis.admin` | Confirm 1.2.7 or 1.3.0 to 1.3.5 upgrade status (aliases `upgrade`, `v130`). |
+| `/agadmin transition` | `aegis.admin` | Confirm 1.2.7, 1.3.0, or 1.3.5 to 1.4.0 upgrade status (aliases `upgrade`, `v130`, `v140`). |
 | `/agadmin health` | `aegis.admin` | Quick staff health check. |
+| `/agadmin staffchat` | `aegis.admin.staffchat` | Toggle staff radio. Alias `/agadmin sc`. Same as `/ag staff`. |
 | `/agadmin bypass` | `aegis.admin.bypass` | Toggle protection-bypass mode. |
 | `/agadmin wand` | `aegis.admin.wand` | Receive the **Sentinel's Scepter** by default. |
 | `/agadmin wand server` | `aegis.admin.wand` | Explicitly receive the Sentinel's Scepter for server-zone claiming. |
@@ -258,10 +286,17 @@ High-level commands for administrators, owners, and trusted staff.
 | `/agadmin restore here confirm [scope]` | `aegis.admin` | Confirm a restore after preview. |
 | `/agadmin restore operation <id> retry\|release` | `aegis.admin` | Retry or release a paused restore transaction. |
 | `/agadmin audit` | `aegis.admin.audit` | Open the Staff Audit Ledger. |
+| `/agadmin season` | `aegis.admin.season` | Set staff season featured Atlas plots and routes. |
+| `/agadmin skill fly <player> [seconds]` | `aegis.admin.skill` | Grant or revoke temporary flight. |
+| `/agadmin discord <link\|unlink\|whois>` | `aegis.admin.discord` | Manage Discord account links. |
+| `/agadmin plots <player>` | `aegis.admin` | Browse a player's plots. |
+| `/agadmin inspect [player]` | `aegis.admin` | Inspect the claim here or a player's claims. |
+| `/agadmin network [find <p>\|broadcast <msg>]` | `aegis.admin.broadcast` | Cross-server find and broadcast tools. |
+| `/agadmin migrate storage\|backend` | `aegis.admin.migrate` | Inspect or change storage backends. |
 
-Snapshots always store **claim data** (owner, bounds, flags, members, guest passes, lockdown, alliance access, noticeboard, and 1.3.5 plot maps). Optional WorldEdit/FAWE **build** copies require `snapshots.build_backup.enabled`.
+Snapshots always store **claim data** (owner, bounds, flags, members, guest passes, lockdown, alliance access, noticeboard, and plot maps). Optional WorldEdit/FAWE **build** copies require `snapshots.build_backup.enabled`.
 
-### Admin GUI Tools in 1.3.5
+### Admin GUI Tools
 
 From `/agadmin menu`, trusted staff may also access:
 
@@ -287,6 +322,8 @@ This creates a **server zone**, not a personal player claim. Wand-create and con
 ### Server Plot Management
 
 Server plots and server zones are staff-owned protected areas. Use them for spawn, public hubs, marketplaces, event grounds, staff facilities, infrastructure, and other areas that should not belong to an individual player.
+
+On a server plot, Claim Settings → Safety includes optional **Keep Health**, **Keep Hunger**, **Keep XP**, and **Keep Inventory** toggles. All start **off**. Player plots never show them. Steward / `aegis.serverzone.manage` can change those; Safe Zone stays admin-only. There is no hub-flight Safety flag. Flight is Ascension/Horizon level 30, staff fly (`aegis.admin.fly`), or `/agadmin skill fly`. `/agadmin season` pins featured Atlas plots and Routes. **Hearth** is on Safety for player and server plots: public chat stays in the 3D subplot (or the rest of the plot). Staff with `aegis.admin.hearth` still hear every room. If Simple Voice Chat is installed, those rooms also become isolated voice groups.
 
 Use the administrator panel to access available server-plot controls:
 
@@ -365,8 +402,11 @@ Useful optional nodes for trusted staff and elevated server roles.
 | Permission | Description |
 | :--- | :--- |
 | `aegis.beacon` | Open `/ag beacon` and manage pads on claims you can manage. Included in `aegis.user`. |
+| `aegis.chat` | Use `/ag chat` Aegis Frequency on claims you belong to. Included in `aegis.user`. |
+| `aegis.chat.alliance` | Use `/ag chat alliance` alliance radio. Included in `aegis.user`. |
+| `aegis.chat.group` | Use `/ag chat group` group radio. Included in `aegis.user`. |
+| `aegis.admin.staffchat` | Use `/ag staff` and `/agadmin staffchat`. Included in `aegis.admin`. |
 | `aegis.notify.bypass` | Receive plot notifications when normal toggles are restricted. |
-| `aegis.notify.others` | Manage notification preferences for other players. |
 | `aegis.claimblocks.gift` | Gift ClaimBlocks (`/ag giftblocks`). Included in `aegis.user`. |
 | `aegis.claimblocks.exchange.bypass` | Bypass ClaimBlocks exchange cooldowns and limits. |
 | `aegis.claimblocks.selllock.bypass` | Bypass ClaimBlocks sell-lock restrictions. |
@@ -381,6 +421,15 @@ Useful optional nodes for trusted staff and elevated server roles.
 | `aegis.arena.spectate` | Spectate Arena runs. Included in `aegis.user`. |
 | `aegis.arena.steward` | Configure arenas on managed server plots. |
 | `aegis.arena.admin` | Bind arenas, abort runs, and resolve rewards. |
+| `aegis.gathering` | Host an Open House on a plot you manage. Included in `aegis.user`. |
+| `aegis.rent.bypass-limit` | Bypass rental listing limits. |
+| `aegis.admin.season` | Set staff season titles and featured pins. |
+| `aegis.admin.skill` | Grant or revoke temporary flight skills. |
+| `aegis.admin.fly` | Survival flight when `flight_skill.staff_always` is on. |
+| `aegis.admin.hearth` | Hear all Hearth rooms and speak unmuffled. |
+| `aegis.admin.discord` | Link, unlink, and inspect Discord account links. |
+| `aegis.admin.broadcast` | Send network-wide broadcasts. |
+| `aegis.admin.alerts` | Receive rate-limited protection-denial alerts. |
 | `aegis.market.manage` | Manage public market or utility plots. |
 | `aegis.staff.co_owner` | Grant co-owner-style staff access for elevated server roles. |
 | `aegis.staff.market_steward` | Grant market-steward-style staff access for managed market areas. |
