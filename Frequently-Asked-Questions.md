@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 This FAQ covers common questions about **AegisGuard** `v1.4.0`, the current public release.
 
 > **Server configuration:** AegisGuard is highly configurable. Commands, costs, economy routes, integrations, and optional systems may differ between servers. Disabled modules do not appear on `/ag menu`.
