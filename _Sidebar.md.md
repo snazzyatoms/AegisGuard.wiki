@@ -7,7 +7,7 @@
 **For Players**
 * [📖 Player's Handbook](Players-Handbook)
 * [💰 The Land Economy](Land-Economy)
-# Glossary
+
 **For Admins**
 * [🔐 Permissions & Commands](Permissions-and-Commands)
 * [🗺️ Integrations](Integrations)
