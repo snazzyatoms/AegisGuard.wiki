@@ -1,5 +1,3 @@
-# The Land Economy
-
 In **AegisGuard** `v1.4.0`, land is more than protected space. Depending on server configuration, it can be expanded, maintained, sold, rented, shared, and traded through connected land and economy systems.
 
 The AegisGuard land economy can include:
