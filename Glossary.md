@@ -1,5 +1,3 @@
-# Glossary
-
 AegisGuard names its systems so menus stay readable. This page translates each name into plain terms. Looking for how-to steps instead? Try the [Player Handbook](Player-Handbook) or the [FAQ](Frequently-Asked-Questions).
 
 ---
