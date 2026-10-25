@@ -1,5 +1,3 @@
-# Installation
-
 AegisGuard is designed for a straightforward installation on single servers and larger Paper or Folia networks.
 
 **AegisGuard 1.4.0** is the current public release. Existing 1.2.7 and 1.3.x claims, configs, and plot data remain valid and are migrated automatically on first startup. Download from the [1.4.0 GitHub Release](https://github.com/snazzyatoms/AegisGuard/releases/tag/1.4.0).
