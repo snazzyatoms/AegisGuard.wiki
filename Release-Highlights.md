@@ -1,5 +1,3 @@
-# Release Highlights
-
 What each public release added to AegisGuard, newest first. For the player-facing view of these systems, see the [Player Handbook](Player-Handbook); for raw detail, see the `AegisGuard 1.4.0 changelog.txt` shipped with the source.
 
 > **Upgrade note:** Existing `1.2.7` and `1.3.x` data remain valid through automatic schema migration — see [Updating](Installation#updating-from-127-130-or-135-to-140).
