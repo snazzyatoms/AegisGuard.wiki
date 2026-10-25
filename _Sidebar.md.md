@@ -1,18 +1,22 @@
-### 🛡️ **AegisGuard Wiki**
+### AegisGuard Wiki
 
 **Start Here**
-* [🏠 Home](Home)
-* [📥 Installation](Installation)
+- [Home](Home)
+- [Installation](Installation)
+- [Release Highlights](Release-Highlights)
 
 **For Players**
-* [📖 Player's Handbook](Players-Handbook)
-* [💰 The Land Economy](Land-Economy)
+- [Player Handbook](Player-Handbook)
+- [The Land Economy](The-Land-Economy)
+- [Frequently Asked Questions](Frequently-Asked-Questions)
+- [Glossary](Glossary)
 
-**For Admins**
-* [🔐 Permissions & Commands](Permissions-and-Commands)
-* [🗺️ Integrations](Integrations)
-* [💻 Developer API](API)
+**For Server Owners & Staff**
+- [Permissions and Commands](Permissions-and-Commands)
+- [Integrations and Compatibility](Integrations-and-Compatibility)
 
-**Support**
-* [❓ FAQ](FAQ)
-* [🐛 Report a Bug](https://github.com/snazzyatoms/AegisGuard/issues)
+**For Developers**
+- [AegisGuard API](AegisGuard-API)
+
+---
+[GitHub](https://github.com/snazzyatoms/AegisGuard) · [Releases](https://github.com/snazzyatoms/AegisGuard/releases) · [Discord](https://discord.gg/nHwdhKzeKR)
