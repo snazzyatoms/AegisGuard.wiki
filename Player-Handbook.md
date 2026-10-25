@@ -1,5 +1,3 @@
-# Player Handbook
-
 Welcome to **AegisGuard** `v1.4.0`.
 
 This handbook explains how to claim land, manage access, grow your territory, use travel and economy features, and protect your community. Unfamiliar terms are defined in the [Glossary](Glossary).
